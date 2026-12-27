@@ -12,7 +12,7 @@
     "@remotion/three": "4.0.540",
     "postprocessing": "6.37.3",
     "react": "19.1.0",
-    "react-dom": "19.1.0",
+    "react-dom": "19.3.1",
     "remotion": "4.0.540",
     "three": "0.176.0",
     "topojson-client": "3.1.0",
