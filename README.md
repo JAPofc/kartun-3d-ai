@@ -11,7 +11,7 @@ sama burung emu — menjadi video Shorts/Reels 9:16 (30-35 detik): karakter kart
 ber-tinta yang hidup di dunia 3D berwarna, dengan *depth-of-field*, kamera meluncur, dan narasi
 energik. Pasang skill ini di AI favoritmu, lalu cukup mengetik.
 
-[![11 platform](https://img.shields.io/badge/platform-Claude__Code_·_ChatGPT_·_Gemini_·_Antigravity_·_Codex_·_Cursor_·_Windsurf_·_Aider_·_Cline_·_Roo_·_OpenCode-2ea442?style=flat)](#-platform)
+[![16 platform](https://img.shields.io/badge/platform-Claude__Code_·_ChatGPT_·_Gemini_·_Antigravity_·_Codex_·_Cursor_·_Windsurf_·_Aider_·_Cline_·_Roo_·_OpenCode_·_Copilot_·_Trae_·_Qwen_·_JetBrains_·_Devin-2ea442?style=flat)](#-platform)
 [![Engine](https://img.shields.io/badge/engine-Remotion_%2B_three.js-5252cc?style=flat)](https://www.remotion.dev)
 [![Format](https://img.shields.io/badge/format-9%C2%B716_Shorts_%2F_Reels-ff4757?style=flat)](#)
 [![Contoh](https://img.shields.io/badge/contoh-K1_·_K2_·_K3-ffa502?style=flat)](#-contoh)
@@ -43,7 +43,7 @@ energik. Pasang skill ini di AI favoritmu, lalu cukup mengetik.
 | 🧠 **Aturan gaya lengkap** | hook, eskalasi 3 beat, kalimat "untungnya/sayangnya", twist, tabel shot, kamera, depth-of-field |
 | 🎨 **Engine Remotion + three.js** | karakter kartun Canvas2D, dunia 3D, post-processing, musik & SFX sintetis tanpa lisensi |
 | 🔊 **Audio otomatis** | narasi (TTS/rekaman), musik, SFX, finishing ke **-14 LUFS** (standar YouTube/TikTok) |
-| 🔌 **11 platform** | satu isi skill, adaptor per platform — tinggal pasang |
+| 🔌 **16 platform** | satu isi skill, adaptor per platform — tinggal pasang |
 | 📱 **Format vertikal** | 1080×1920, 30 fps, 30-35 detik, teks di area aman |
 
 ## 🧰 Platform
@@ -60,6 +60,11 @@ energik. Pasang skill ini di AI favoritmu, lalu cukup mengetik.
 | Cline | `./install.sh cline` | ✅ penuh |
 | Roo Code | `./install.sh roo` | ✅ penuh |
 | OpenCode | `./install.sh opencode` | ✅ penuh |
+| GitHub Copilot | `./install.sh copilot` | ✅ penuh |
+| Trae | `./install.sh trae` | ✅ penuh |
+| Qwen Code | `./install.sh qwen` | ✅ penuh |
+| JetBrains AI | `./install.sh jetbrains` | ✅ penuh |
+| Devin | `./install.sh devin` | ✅ penuh |
 | ChatGPT | buka [`platforms/chatgpt`](platforms/chatgpt/README.md) | ✍️ naskah + tabel shot |
 | Gemini app | copy-paste [`chat-prompt.md`](platforms/chatgpt/chat-prompt.md) | ✍️ naskah + tabel shot |
 
@@ -75,7 +80,8 @@ git clone https://github.com/JAPofc/kartun-3d-ai.git
 cd kartun-3d-ai
 ./install.sh                 # semua platform
 ./install.sh claude          # atau satu platform
-./install.sh --list          # daftar platform + tujuan
+./install.sh --list          # daftar platform + tujuan (+ cek prasyarat)
+./install.sh --repair claude # pasang ulang berkas aturan (template/ dibiarkan)
 ./install.sh --dry-run claude
 ./install.sh --uninstall claude
 ```
@@ -151,10 +157,11 @@ Beberapa ide topik yang sudah terbukti lucu:
 kartun-3d-ai/
 ├── SKILL.md            ← sumber kebenaran (aturan gaya + alur kerja)
 ├── PROMPTS.md          ← prompt siap pakai
-├── install.sh          ← pemasang lintas platform (--list/--dry-run/--uninstall/--global)
+├── install.sh          ← pemasang lintas platform (--list/--dry-run/--uninstall/--repair/--global)
 ├── install.ps1         ← padanan Windows PowerShell
 ├── Makefile            ← make sync | test | install | zip
 ├── package.json        ← npm run sync | test | install:<platform>
+├── ROADMAP.md          ← rencana & status fitur (diskusi di GitHub Discussions)
 ├── Dockerfile          ← render environment (Remotion + ffmpeg), swangle default
 ├── CHANGELOG.md        ← riwayat versi
 ├── CONTRIBUTING.md     ← cara menambah platform / berkontribusi
@@ -199,7 +206,8 @@ Ringkasan cepat di sini; daftar lengkapnya ada di [`docs/FAQ.md`](docs/FAQ.md).
 |---|---|
 | `npm install` error peer dependency | Semua dependency sudah di-pin di `template/package.json` — install harus bersih |
 | `Error creating WebGL context` | Linux tanpa GPU → `remotion.config.ts` otomatis pakai `swangle` (override: `REMOTION_GL=angle\|swangle\|...`) |
-| `ffmpeg` tidak ditemukan | Wajib pasang ffmpeg dan pastikan ada di PATH |
+| `ffmpeg` tidak ditemukan | Wajib pasang ffmpeg dan pastikan ada di PATH (`./install.sh --list` menampilkan status prasyarat) |
+| Snapshot visual gagal di CI | Ada regresi tampilan — lihat artifact `snapshot-hasil`; kalau perubahan disengaja: `python3 scripts/visual_diff.py --update <hasil> template/snapshots/baseline` |
 | Render lambat / RAM penuh | Gaya 3D makan RAM; tutup aplikasi berat, `--concurrency=2` |
 | Disk penuh saat render | Remotion menyalin `public/` ke temp tiap render — bersihkan `remotion-webpack-bundle-*` di folder temp |
 | Aturan tidak terbaca | Pastikan file di lokasi yang benar — lihat [`platforms/`](platforms/) masing-masing |
@@ -217,10 +225,23 @@ Selalu ada dua jaring pengaman di repo ini:
 - **`scripts/selftest.sh`** — memasang semua platform ke folder sementara lalu memeriksa
   setiap file yang diharapkan ada. Jalankan lokal: `bash scripts/selftest.sh`.
 - **CI** (`.github/workflows/ci.yml`) — tiap push: (1) menjalankan `sync.py` dan menolak
-  kalau ada file platform yang drift, (2) menjalankan `selftest.sh`.
+  kalau ada file platform yang drift, (2) menjalankan `selftest.sh`, (3) job template,
+  (4) job visual (regresi piksel K1–K3).
 
 Kamu juga bisa ikut menambal: tambah platform baru = buat folder `platforms/<nama>/`,
 daftarkan di `scripts/sync.py` dan `install.sh`, lalu jalankan `sync.py`.
+
+**Alat template** (`template/tools/`, lihat `README-tools.txt`):
+
+- `new-story.sh <ID> "<topik>"` — kerangka naskah + tabel shot
+- `new-character.sh <nama> "<desk>"` — kartu karakter tetap di `characters/`
+- `story-from-url.mjs <url> [ID]` — bahan naskah dari satu tautan berita (**tulis ulang**, jangan disalin)
+- `render-batch.sh K1 K2 K3` — render berurutan + finish, ringkasan di akhir
+- `yt-publish.mjs <ID>` — judul, deskripsi, dan bab timestamp → `publish/<ID>.md` (tidak mengunggah)
+
+**Snapshot visual**: job `visual` di CI merender still K1–K3 lalu membandingkannya dengan
+`template/snapshots/baseline/` lewat `scripts/visual_diff.py`. Dependabot memantau dependensi
+(`.github/dependabot.yml`).
 
 Dokumen pendukung: [`CHANGELOG.md`](CHANGELOG.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) ·
 [`docs/PLATFORM-MATRIX.md`](docs/PLATFORM-MATRIX.md) · [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).

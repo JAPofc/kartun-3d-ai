@@ -20,7 +20,8 @@ param(
   [Alias('Global')] [switch]$GlobalSwitch,
   [switch]$List,
   [switch]$Uninstall,
-  [switch]$DryRun
+  [switch]$DryRun,
+  [switch]$Repair
 )
 
 $ErrorActionPreference = 'Stop'
@@ -33,7 +34,7 @@ if ($TargetArgs -contains '--uninstall') { $Uninstall = $true }
 if ($TargetArgs -contains '--global') { $GlobalSwitch = $true }
 
 $script:isGlobal = $GlobalSwitch.IsPresent
-$PlatformList = @('claude','chatgpt','gemini','antigravity','codex','cursor','windsurf','aider','cline','roo','opencode')
+$PlatformList = @('claude','chatgpt','gemini','antigravity','codex','cursor','windsurf','aider','cline','roo','opencode','copilot','trae','qwen','jetbrains','devin')
 $Targets = @($TargetArgs | Where-Object { $_ -notmatch '^--?' })
 
 function Say($m) { Write-Host $m }
@@ -67,6 +68,11 @@ function Describe($t) {
     'cline'       { "$pwd_\.clinerules + template/" }
     'roo'         { "$pwd_\.roo\rules\kartun-3d.md + template/" }
     'opencode'    { if ($script:isGlobal) { "$home_\.config\opencode\AGENTS.md" } else { "$pwd_\AGENTS.md + template/" } }
+    'copilot'     { if ($script:isGlobal) { "$home_\.copilot\copilot-instructions.md" } else { "$pwd_\.github\copilot-instructions.md + template/" } }
+    'trae'        { "$pwd_\.trae\rules\kartun-3d.md + template/" }
+    'qwen'        { if ($script:isGlobal) { "$home_\.qwen\QWEN.md" } else { "$pwd_\QWEN.md + template/" } }
+    'jetbrains'   { "$pwd_\.aiassistant\rules\kartun-3d.md + AGENTS.md + template/" }
+    'devin'       { "$pwd_\.devin\rules\kartun-3d.md + template/" }
     'chatgpt'     { '(tanpa instalasi — lihat platforms/chatgpt/README.md)' }
     default       { '?' }
   }
@@ -79,7 +85,7 @@ if ($List) {
 }
 
 if ($Targets.Count -eq 0 -or $Targets -contains 'semua') {
-  $Targets = @('claude','gemini','antigravity','codex','cursor','windsurf','aider','cline','roo','opencode')
+  $Targets = @('claude','gemini','antigravity','codex','cursor','windsurf','aider','cline','roo','opencode','copilot','trae','qwen','jetbrains','devin')
   $script:isAll = $true
 } else { $script:isAll = $false }
 
@@ -133,6 +139,29 @@ function Install-OpenCode {
   else { Copy-Item (Join-Path $Pkg 'platforms\opencode\AGENTS.md') 'AGENTS.md' -Force; Copy-Template (Get-Location).Path; SayOK 'OpenCode     -> .\AGENTS.md' }
 }
 
+function Install-Copilot {
+  if ($script:isGlobal) { New-Item -ItemType Directory -Force -Path (Join-Path $HOME '.copilot') | Out-Null; Copy-Item (Join-Path $Pkg 'platforms\copilot\copilot-instructions.md') (Join-Path $HOME '.copilot\copilot-instructions.md') -Force; SayOK 'Copilot      -> ~\.copilot\copilot-instructions.md (global)'; return }
+  New-Item -ItemType Directory -Force -Path '.github' | Out-Null
+  Copy-Item (Join-Path $Pkg 'platforms\copilot\copilot-instructions.md') '.github\copilot-instructions.md' -Force
+  Copy-Template (Get-Location).Path
+  SayOK 'Copilot      -> .github\copilot-instructions.md'
+}
+function Install-Trae { New-Item -ItemType Directory -Force -Path '.trae\rules' | Out-Null; Copy-Item (Join-Path $Pkg 'platforms\trae\rules\kartun-3d.md') '.trae\rules\kartun-3d.md' -Force; Copy-Template (Get-Location).Path; SayOK 'Trae         -> .trae\rules\kartun-3d.md' }
+function Install-Qwen {
+  if ($script:isGlobal) { New-Item -ItemType Directory -Force -Path (Join-Path $HOME '.qwen') | Out-Null; Copy-Item (Join-Path $Pkg 'platforms\qwen\QWEN.md') (Join-Path $HOME '.qwen\QWEN.md') -Force; SayOK 'Qwen Code    -> ~\.qwen\QWEN.md (global)'; return }
+  Copy-Item (Join-Path $Pkg 'platforms\qwen\QWEN.md') 'QWEN.md' -Force
+  Copy-Template (Get-Location).Path
+  SayOK 'Qwen Code    -> QWEN.md'
+}
+function Install-JetBrains {
+  New-Item -ItemType Directory -Force -Path '.aiassistant\rules' | Out-Null
+  Copy-Item (Join-Path $Pkg 'platforms\jetbrains\rules\kartun-3d.md') '.aiassistant\rules\kartun-3d.md' -Force
+  Copy-Item (Join-Path $Pkg 'platforms\opencode\AGENTS.md') 'AGENTS.md' -Force
+  Copy-Template (Get-Location).Path
+  SayOK 'JetBrains    -> .aiassistant\rules\kartun-3d.md + AGENTS.md'
+}
+function Install-Devin { New-Item -ItemType Directory -Force -Path '.devin\rules' | Out-Null; Copy-Item (Join-Path $Pkg 'platforms\devin\rules\kartun-3d.md') '.devin\rules\kartun-3d.md' -Force; Copy-Template (Get-Location).Path; SayOK 'Devin        -> .devin\rules\kartun-3d.md' }
+
 if ($Uninstall) {
   foreach ($t in $Targets) {
     switch ($t) {
@@ -146,6 +175,11 @@ if ($Uninstall) {
       'cline'       { Remove-Item '.clinerules' -Force -ErrorAction SilentlyContinue }
       'roo'         { Remove-Item '.roo\rules\kartun-3d.md' -Force -ErrorAction SilentlyContinue }
       'opencode'    { if ($script:isGlobal) { Remove-Item (Join-Path $HOME '.config\opencode\AGENTS.md') -Force -ErrorAction SilentlyContinue } else { Remove-Item 'AGENTS.md' -Force -ErrorAction SilentlyContinue } }
+      'copilot'     { if ($script:isGlobal) { Remove-Item (Join-Path $HOME '.copilot\copilot-instructions.md') -Force -ErrorAction SilentlyContinue } else { Remove-Item '.github\copilot-instructions.md' -Force -ErrorAction SilentlyContinue } }
+      'trae'        { Remove-Item '.trae\rules\kartun-3d.md' -Force -ErrorAction SilentlyContinue }
+      'qwen'        { if ($script:isGlobal) { Remove-Item (Join-Path $HOME '.qwen\QWEN.md') -Force -ErrorAction SilentlyContinue } else { Remove-Item 'QWEN.md' -Force -ErrorAction SilentlyContinue } }
+      'jetbrains'   { Remove-Item '.aiassistant\rules\kartun-3d.md', 'AGENTS.md' -Force -ErrorAction SilentlyContinue }
+      'devin'       { Remove-Item '.devin\rules\kartun-3d.md' -Force -ErrorAction SilentlyContinue }
     }
     Say "  dicopot: $t"
   }
@@ -153,10 +187,17 @@ if ($Uninstall) {
   return
 }
 
+if ($Repair) {
+  # Pasang ulang berkas aturan (ditimpa). template/ TIDAK dihapus: isinya bisa berisi naskah & hasil kerjamu.
+  Say 'Memperbaiki: berkas aturan dipasang ulang; template/ tetap dibiarkan.'
+}
+
 $map = @{
   'claude' = { Install-Claude }; 'gemini' = { Install-Gemini }; 'antigravity' = { Install-Antigravity }
   'codex' = { Install-Codex }; 'cursor' = { Install-Cursor }; 'windsurf' = { Install-Windsurf }
   'aider' = { Install-Aider }; 'cline' = { Install-Cline }; 'roo' = { Install-Roo }; 'opencode' = { Install-OpenCode }
+  'copilot' = { Install-Copilot }; 'trae' = { Install-Trae }; 'qwen' = { Install-Qwen }
+  'jetbrains' = { Install-JetBrains }; 'devin' = { Install-Devin }
 }
 foreach ($t in $Targets) {
   if ($t -eq 'chatgpt') { SaySkip "ChatGPT tidak bisa di-'install'. Buka platforms/chatgpt/README.md"; continue }

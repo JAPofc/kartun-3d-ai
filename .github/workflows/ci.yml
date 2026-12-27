@@ -45,4 +45,41 @@ jobs:
         run: npx remotion still src/index.tsx K1 out/ci-still.png --frame=150 --concurrency=2
       - name: Selftest kerangka cerita
         working-directory: template
-        run: bash tools/new-story.sh CI "Cerita uji" && test -f naskah/CI.md && test -f shots/CI.md && rm -rf naskah shots
+        run: |
+          bash tools/new-story.sh CI "Cerita uji" && test -f naskah/CI.md && test -f shots/CI.md
+          node tools/yt-publish.mjs CI && test -f publish/CI.md
+          bash tools/new-character.sh ci-uji "Tes" && test -f characters/ci-uji.md
+          rm -rf naskah shots publish characters
+
+  visual:
+    name: Snapshot visual K1–K3 vs baseline (deteksi regresi)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Pasang Pillow
+        run: pip install pillow
+      - name: npm ci
+        working-directory: template
+        run: npm ci
+      - name: Render still K1–K3 (skala 0,5, frame 150)
+        working-directory: template
+        run: |
+          mkdir -p out/snap
+          for ID in K1 K2 K3; do
+            npx remotion still src/index.tsx "$ID" "out/snap/$ID.png" --frame=150 --scale=0.5 --concurrency=1 --timeout=120000
+          done
+      - name: Bandingkan dengan baseline
+        working-directory: template
+        run: python3 ../scripts/visual_diff.py out/snap snapshots/baseline
+      - name: Simpan hasil render saat gagal
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshot-hasil
+          path: template/out/snap

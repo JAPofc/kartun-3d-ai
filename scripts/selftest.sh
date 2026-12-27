@@ -34,6 +34,24 @@ check "$TMP/p/.clinerules"                            "Cline        -> .clinerul
 check "$TMP/p/.roo/rules/kartun-3d.md"                "Roo Code     -> .roo/rules"
 check "$TMP/p/template/package.json"                  "template/    -> disalin"
 
+echo "== platform baru (batch 1.2) =="
+HOME="$TMP/h" bash -c "cd '$TMP/p' && '$PKG/install.sh' copilot trae qwen jetbrains devin >/dev/null"
+check "$TMP/p/.github/copilot-instructions.md"        "Copilot      -> .github/copilot-instructions.md"
+check "$TMP/p/.trae/rules/kartun-3d.md"               "Trae         -> .trae/rules"
+check "$TMP/p/QWEN.md"                                "Qwen Code    -> QWEN.md"
+check "$TMP/p/.aiassistant/rules/kartun-3d.md"        "JetBrains    -> .aiassistant/rules"
+check "$TMP/p/.devin/rules/kartun-3d.md"              "Devin        -> .devin/rules"
+grep -q "alwaysApply: true" "$TMP/p/.trae/rules/kartun-3d.md" && echo "  ✅ Trae berfrontmatter" || { echo "  ❌ Trae frontmatter hilang"; fail=1; }
+
+echo "== uninstall & repair =="
+HOME="$TMP/h" bash -c "cd '$TMP/p' && '$PKG/install.sh' --uninstall trae >/dev/null"
+[ ! -e "$TMP/p/.trae/rules/kartun-3d.md" ] && echo "  ✅ uninstall trae" || { echo "  ❌ uninstall trae gagal"; fail=1; }
+HOME="$TMP/h" bash -c "cd '$TMP/p' && '$PKG/install.sh' --repair qwen >/dev/null"
+check "$TMP/p/QWEN.md" "repair qwen -> QWEN.md dipasang ulang"
+check "$TMP/p/template/package.json" "repair tidak menghapus template/"
+DRY="$(HOME="$TMP/h" bash -c "cd '$TMP/p' && '$PKG/install.sh' --dry-run devin")"
+case "$DRY" in *"devin"*) echo "  ✅ dry-run";; *) echo "  ❌ dry-run"; fail=1;; esac
+
 echo "== pasang global =="
 mkdir -p "$TMP/h2"
 HOME="$TMP/h2" bash -c "cd '$TMP/p' && '$PKG/install.sh' gemini antigravity codex opencode --global >/dev/null"

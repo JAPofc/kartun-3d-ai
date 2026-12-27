@@ -3,6 +3,31 @@
 Semua perubahan penting di repositori ini dicatat di sini.
 Format: [Keep a Changelog](https://keepachangelog.com/id/).
 
+## [1.2.0] — 2026-12-27
+
+### Tambah
+- **5 platform baru**: GitHub Copilot (`.github/copilot-instructions.md`), Trae (`.trae/rules/`),
+  Qwen Code (`QWEN.md`), JetBrains AI (`.aiassistant/rules/` + `AGENTS.md`), Devin (`.devin/rules/`).
+  Total 16 platform (15 terpasang + ChatGPT manual).
+- **Installer** (`install.sh`): cek prasyarat (Node ≥ 20, ffmpeg) di `--list` & `--dry-run`/akhir
+  instalasi; opsi `--repair` (pasang ulang berkas aturan, `template/` dibiarkan).
+- **`template/tools/new-character.sh`** — kartu karakter tetap di `characters/<nama>.md`.
+- **`template/tools/story-from-url.mjs`** — bahan naskah dari satu tautan (kerangka; wajib ditulis ulang).
+- **`template/tools/render-batch.sh`** — render beberapa komposisi berurutan + ringkasan.
+- **`template/tools/yt-publish.mjs`** — judul, deskripsi, dan bab timestamp → `publish/<ID>.md` (tidak mengunggah).
+- **Snapshot visual di CI** — job `visual` merender K1–K3 dan membandingkan dengan
+  `template/snapshots/baseline/` (`scripts/visual_diff.py`); artifact tersimpan saat gagal.
+- **`.github/dependabot.yml`** — pembaruan mingguan untuk npm (`template/`), GitHub Actions, dan Docker.
+- **GitHub Discussions** + **`ROADMAP.md`**.
+
+### Ubah
+- `scripts/sync.py` membangun 5 platform baru; `scripts/selftest.sh` menguji platform baru,
+  `--uninstall`, `--repair`, dan `--dry-run`.
+- `install.ps1` mendukung platform baru + `-Repair`.
+- CI job template kini juga menguji `yt-publish.mjs` dan `new-character.sh`.
+- `package.json` versi 1.2.0 (sebelumnya masih 1.0.0) dan skrip `install:<platform>` baru.
+- README, PLATFORM-MATRIX, FAQ, dan PUBLISH diperbarui ke 16 platform.
+
 ## [1.1.0] — 2026-12-27
 
 ### Tambah

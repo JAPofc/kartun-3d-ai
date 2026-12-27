@@ -4,7 +4,7 @@
 
 **Apa itu paket ini?**
 Aturan gaya + engine Remotion/three.js untuk membuat Shorts/Reels 9:16 (30-35 detik)
-bergaya kartun 3D dari kisah nyata yang absurd. Dipakai lewat 11 platform AI.
+bergaya kartun 3D dari kisah nyata yang absurd. Dipakai lewat 16 platform AI (15 terpasang + ChatGPT manual).
 
 **Kenapa gaya ini "berat"?**
 Setiap frame dirender 3D penuh + post-processing (ink, blur, bloom). Rata-rata

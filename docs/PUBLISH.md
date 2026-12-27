@@ -9,7 +9,7 @@
 **English — rekomendasi (lebih mudah dicari):**
 
 ```
-Paket skill lintas platform untuk bikin Shorts/Reels kartun 3D (Remotion + three.js) dari kisah nyata yang absurd. Satu isi skill, 11 platform AI: Claude Code, ChatGPT, Gemini, Antigravity, Codex, Cursor, Windsurf, Aider, Cline, Roo, OpenCode.
+Paket skill lintas platform untuk bikin Shorts/Reels kartun 3D (Remotion + three.js) dari kisah nyata yang absurd. Satu isi skill, 16 platform AI: Claude Code, ChatGPT, Gemini, Antigravity, Codex, Cursor, Windsurf, Aider, Cline, Roo, OpenCode, GitHub Copilot, Trae, Qwen Code, JetBrains AI, Devin.
 ```
 
 **Alternatif Indonesia:**
@@ -48,7 +48,7 @@ storytelling
 ```bash
 # dari dalam folder repo
 gh repo create kartun-3d-ai --public --source=. --push \
-  --description "Paket skill lintas platform untuk bikin Shorts/Reels kartun 3D (Remotion + three.js) dari kisah nyata yang absurd. Satu isi skill, 11 platform AI: Claude Code, ChatGPT, Gemini, Antigravity, Codex, Cursor, Windsurf, Aider, Cline, Roo, OpenCode."
+  --description "Paket skill lintas platform untuk bikin Shorts/Reels kartun 3D (Remotion + three.js) dari kisah nyata yang absurd. Satu isi skill, 16 platform AI: Claude Code, ChatGPT, Gemini, Antigravity, Codex, Cursor, Windsurf, Aider, Cline, Roo, OpenCode, GitHub Copilot, Trae, Qwen Code, JetBrains AI, Devin."
 
 # tambahkan topics
 gh repo edit JAPofc/kartun-3d-ai \

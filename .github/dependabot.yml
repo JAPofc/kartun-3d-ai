@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ["*"] }
+  - package-ecosystem: npm
+    directory: /template
+    schedule: { interval: weekly }
+    groups:
+      remotion: { patterns: ["@remotion/*", "remotion"] }
+      three: { patterns: ["three", "@types/three", "@react-three/*", "postprocessing"] }
+    ignore:
+      # Remotion & three.js diset exact-pin; kenaikan minor harus diuji render dulu.
+      - dependency-name: "remotion"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: docker
+    directory: /
+    schedule: { interval: monthly }

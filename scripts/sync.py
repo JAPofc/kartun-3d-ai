@@ -64,6 +64,37 @@ File ini untuk Cline (`.clinerules`) dan Roo Code (`.roo/rules/`).
         'globs: "**/src/cartoon/**, **/src/shorts/**, **/template/**"',
         "alwaysApply: false",
     ]),
+    # --- platform tambahan (batch 1.2) ---
+    "copilot/copilot-instructions.md": ("header", """# Kartun 3D — instruksi repository-wide
+
+Dipakai GitHub Copilot (Chat, CLI, dan cloud agent) via `.github/copilot-instructions.md`.
+Isinya aturan gaya + alur kerja. Template proyek ada di folder `template/` — copy ke
+folder kerja sebelum dipakai.
+
+"""),
+    "qwen/QWEN.md": ("header", """# Kartun 3D — aturan gaya
+
+`QWEN.md` proyek: dibaca Qwen Code di setiap sesi (selain `AGENTS.md` yang juga didukung).
+Isinya aturan gaya + alur kerja. Template proyek ada di folder `template/` — copy ke
+folder kerja sebelum dipakai.
+
+"""),
+    "jetbrains/rules/kartun-3d.md": ("header", """# Kartun 3D — aturan gaya
+
+Project Rule JetBrains AI Assistant (letakkan di `.aiassistant/rules/`). Tipe rule:
+**By model decision** (sebut "kartun 3D" / "video cerita kartun") atau **Always**.
+Isinya aturan gaya + alur kerja. Template proyek ada di folder `template/` — copy ke
+folder kerja sebelum dipakai.
+
+"""),
+    "trae/rules/kartun-3d.md": ("fm", [
+        "alwaysApply: true",
+        'description: "Pakai untuk video kartun 3D, cerita sejarah absurd, atau Shorts/Reels gaya kartun 3D (perang emu, bug komputer, Napoleon kelinci, dsb)."',
+    ]),
+    "devin/rules/kartun-3d.md": ("fm", [
+        "trigger: model_decision",
+        'description: "Pakai untuk video kartun 3D, cerita sejarah absurd, atau Shorts/Reels gaya kartun 3D (perang emu, bug komputer, Napoleon kelinci, dsb)."',
+    ]),
 }
 
 for rel, (kind, value) in TARGETS.items():
