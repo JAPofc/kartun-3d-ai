@@ -13,7 +13,7 @@ jobs:
     name: Publikasikan rilis + arsip
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Arsip sumber
         run: git archive --format=zip -o kartun-3d-ai.zip HEAD
       - name: Publikasikan
