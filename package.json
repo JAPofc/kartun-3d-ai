@@ -1,6 +1,6 @@
 {
   "name": "kartun-3d-ai",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "private": true,
   "description": "Paket skill lintas platform untuk bikin Shorts/Reels kartun 3D dari kisah nyata yang absurd.",
   "scripts": {
