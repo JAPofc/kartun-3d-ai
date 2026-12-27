@@ -3,11 +3,11 @@
 Semua perubahan penting di repositori ini dicatat di sini.
 Format: [Keep a Changelog](https://keepachangelog.com/id/).
 
-## [Belum dirilis]
+## [1.2.1] — 2026-12-28
 
 ### Perbaiki
-- **Badge README** — spasi dulu dikirim sebagai `_` (tampil `Claude_Code`, `siap_pakai`); kini memakai `%20`,
-  badge platform dipersingkat ke `16 AI`, dan `/` di badge format di-encode.
+- **Badge README** — badge shields.io gagal dimuat di browser (tampil teks alt). Kini badge berupa SVG lokal
+  di `assets/badges/` (tidak bergantung pada layanan luar); badge CI memakai badge bawaan GitHub.
 - **`install.ps1`** — menyalin `template/` kini melewati `node_modules`/`.git`/`out` sejak awal (sebelumnya
   menyalin dulu lalu menghapus, bisa memenuhi disk ±1 GB).
 - **`render-batch.sh`** — memakai `--timeout=120000` (sebelumnya default 30 detik → gagal di frame 13).

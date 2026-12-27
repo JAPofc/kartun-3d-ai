@@ -11,13 +11,13 @@ sama burung emu — menjadi video Shorts/Reels 9:16 (30-35 detik): karakter kart
 ber-tinta yang hidup di dunia 3D berwarna, dengan *depth-of-field*, kamera meluncur, dan narasi
 energik. Pasang skill ini di AI favoritmu, lalu cukup mengetik.
 
-[![Platform](https://img.shields.io/badge/platform-16%20AI-2ea442?style=flat)](#-platform)
-[![Engine](https://img.shields.io/badge/engine-Remotion%20%2B%20three.js-5252cc?style=flat)](https://www.remotion.dev)
-[![Format](https://img.shields.io/badge/format-9%C2%B716%20Shorts%20%2F%20Reels-ff4757?style=flat)](#)
-[![Contoh](https://img.shields.io/badge/contoh-K1%20%C2%B7%20K2%20%C2%B7%20K3-ffa502?style=flat)](#-contoh)
-[![Status](https://img.shields.io/badge/status-siap%20pakai-2ea442?style=flat)](#)
-[![CI](https://img.shields.io/github/actions/workflow/status/JAPofc/kartun-3d-ai/ci.yml?style=flat)](https://github.com/JAPofc/kartun-3d-ai/actions)
-[![Node](https://img.shields.io/badge/node-%3E%3D20-036600?style=flat)](https://nodejs.org)
+[![Platform](assets/badges/platform.svg)](#-platform)
+[![Engine](assets/badges/engine.svg)](https://www.remotion.dev)
+[![Format](assets/badges/format.svg)](#)
+[![Contoh](assets/badges/contoh.svg)](#-contoh)
+[![Status](assets/badges/status.svg)](#)
+[![CI](https://github.com/JAPofc/kartun-3d-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/JAPofc/kartun-3d-ai/actions)
+[![Node](assets/badges/node.svg)](https://nodejs.org)
 
 ---
 

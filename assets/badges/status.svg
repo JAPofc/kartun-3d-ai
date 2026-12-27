@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="126" height="20" role="img" aria-label="status: siap pakai">
+<title>status: siap pakai</title>
+<rect x="0" y="0" width="50" height="20" fill="#555"/>
+<rect x="50" y="0" width="76" height="20" fill="#2ea442"/>
+<g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+<text x="25.0" y="14">status</text>
+<text x="88.0" y="14">siap pakai</text>
+</g>
+</svg>

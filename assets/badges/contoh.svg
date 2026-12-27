@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="20" role="img" aria-label="contoh: K1 · K2 · K3">
+<title>contoh: K1 · K2 · K3</title>
+<rect x="0" y="0" width="50" height="20" fill="#555"/>
+<rect x="50" y="0" width="88" height="20" fill="#ffa502"/>
+<g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+<text x="25.0" y="14">contoh</text>
+<text x="94.0" y="14">K1 · K2 · K3</text>
+</g>
+</svg>
