@@ -7,7 +7,7 @@
 #
 # REMOTION_GL=swangle dipakai di dalam container (tanpa GPU) supaya three.js
 # bisa membuat WebGL context. Di mesin dengan GPU, override dengan REMOTION_GL=angle.
-FROM node:20-bookworm
+FROM node:26-bookworm
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
       ffmpeg \
