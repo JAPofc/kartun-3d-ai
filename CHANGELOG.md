@@ -3,6 +3,19 @@
 Semua perubahan penting di repositori ini dicatat di sini.
 Format: [Keep a Changelog](https://keepachangelog.com/id/).
 
+## [Belum dirilis]
+
+### Perbaiki
+- **Badge README** — spasi dulu dikirim sebagai `_` (tampil `Claude_Code`, `siap_pakai`); kini memakai `%20`,
+  badge platform dipersingkat ke `16 AI`, dan `/` di badge format di-encode.
+- **`install.ps1`** — menyalin `template/` kini melewati `node_modules`/`.git`/`out` sejak awal (sebelumnya
+  menyalin dulu lalu menghapus, bisa memenuhi disk ±1 GB).
+- **`render-batch.sh`** — memakai `--timeout=120000` (sebelumnya default 30 detik → gagal di frame 13).
+
+### Tambah
+- `scripts/selftest.ps1` — tes install.ps1 (26 cek); job CI `install-windows` di `windows-latest`.
+- `render-batch.sh`: opsi `FRAMES=0-89` (render sebagian untuk uji cepat) dan `SCALE=0.5` (RAM ≤ 2 GB).
+
 ## [1.2.0] — 2026-12-27
 
 ### Tambah
