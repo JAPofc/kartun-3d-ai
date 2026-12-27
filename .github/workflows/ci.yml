@@ -44,4 +44,5 @@ jobs:
         working-directory: template
         run: npx remotion still src/index.tsx K1 out/ci-still.png --frame=150 --concurrency=2
       - name: Selftest kerangka cerita
-        run: bash template/tools/new-story.sh CI "Cerita uji" && test -f template/naskah/CI.md && test -f template/shots/CI.md && rm -rf template/naskah template/shots
+        working-directory: template
+        run: bash tools/new-story.sh CI "Cerita uji" && test -f naskah/CI.md && test -f shots/CI.md && rm -rf naskah shots
