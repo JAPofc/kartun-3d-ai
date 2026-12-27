@@ -51,7 +51,7 @@ gh repo create kartun-3d-ai --public --source=. --push \
   --description "Paket skill lintas platform untuk bikin Shorts/Reels kartun 3D (Remotion + three.js) dari kisah nyata yang absurd. Satu isi skill, 11 platform AI: Claude Code, ChatGPT, Gemini, Antigravity, Codex, Cursor, Windsurf, Aider, Cline, Roo, OpenCode."
 
 # tambahkan topics
-gh repo edit caltcoder/kartun-3d-ai \
+gh repo edit JAPofc/kartun-3d-ai \
   --add-topic kartun-3d --add-topic 3d-animation --add-topic remotion \
   --add-topic three-js --add-topic shorts --add-topic reels \
   --add-topic tiktok --add-topic video-generation --add-topic ai-agents \
