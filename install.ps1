@@ -41,16 +41,23 @@ function Say($m) { Write-Host $m }
 function SayOK($m) { Write-Host "OK  $m" -ForegroundColor Green }
 function SaySkip($m) { Write-Host "--  $m" -ForegroundColor Yellow }
 
+# Salin folder SAMBIL melewati node_modules, .git, dan out (sama seperti --exclude di install.sh).
+# Penting: jangan menyalin dulu lalu menghapus — template/node_modules bisa ~1 GB.
 function Copy-Tree($src, $dst) {
-  $parent = Split-Path -Parent $dst
-  if ($parent) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
-  Copy-Item -Path $src -Destination $dst -Recurse -Force
+  New-Item -ItemType Directory -Force -Path $dst | Out-Null
+  foreach ($item in Get-ChildItem -LiteralPath $src -Force) {
+    if ($item.PSIsContainer) {
+      if ($item.Name -in @('node_modules', '.git', 'out')) { continue }
+      Copy-Tree $item.FullName (Join-Path $dst $item.Name)
+    } else {
+      Copy-Item -LiteralPath $item.FullName -Destination (Join-Path $dst $item.Name) -Force
+    }
+  }
 }
 
 function Copy-Template($dstDir) {
   if (Test-Path (Join-Path $dstDir 'template/package.json')) { SaySkip 'template/ sudah ada, dilewati'; return }
   Copy-Tree (Join-Path $Pkg 'template') (Join-Path $dstDir 'template')
-  Remove-Item (Join-Path $dstDir 'template/node_modules') -Recurse -Force -ErrorAction SilentlyContinue
   Say '     template/ disalin'
 }
 
@@ -99,8 +106,6 @@ function Install-Claude {
   $dst = Join-Path $HOME '.claude\skills\kartun-3d'
   if (Test-Path $dst) { Remove-Item $dst -Recurse -Force }
   Copy-Tree $Pkg $dst
-  Remove-Item (Join-Path $dst 'node_modules') -Recurse -Force -ErrorAction SilentlyContinue
-  Remove-Item (Join-Path $dst '.git') -Recurse -Force -ErrorAction SilentlyContinue
   SayOK "Claude Code  -> $dst"
 }
 function Install-Gemini {

@@ -26,6 +26,15 @@ jobs:
       - name: Selftest
         run: bash scripts/selftest.sh
 
+  install-windows:
+    name: install.ps1 di Windows (PowerShell)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Selftest PowerShell
+        shell: pwsh
+        run: pwsh -NoProfile -File scripts/selftest.ps1
+
   template:
     name: Template — install, tipe, render still
     runs-on: ubuntu-latest
