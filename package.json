@@ -1,0 +1,21 @@
+{
+  "name": "kartun-3d-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Paket skill lintas platform untuk bikin Shorts/Reels kartun 3D dari kisah nyata yang absurd.",
+  "scripts": {
+    "sync": "python3 scripts/sync.py",
+    "test": "bash scripts/selftest.sh",
+    "install:all": "bash install.sh",
+    "install:claude": "bash install.sh claude",
+    "install:gemini": "bash install.sh gemini",
+    "install:antigravity": "bash install.sh antigravity",
+    "install:codex": "bash install.sh codex",
+    "install:cursor": "bash install.sh cursor",
+    "install:windsurf": "bash install.sh windsurf",
+    "install:aider": "bash install.sh aider",
+    "install:cline": "bash install.sh cline",
+    "install:roo": "bash install.sh roo",
+    "install:opencode": "bash install.sh opencode"
+  }
+}

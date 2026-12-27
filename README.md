@@ -1,0 +1,201 @@
+# 🎬 Kartun 3D AI
+
+### Satu skill, semua AI. Shorts/Reels kartun 3D dari kisah nyata yang absurd.
+
+<video src="assets/teaser.mp4" autoplay muted loop playsinline width="360"></video>
+
+![Contoh K1 — Australia vs Burung Emu](assets/preview-K1-b.png)
+
+**Kartun 3D AI** mengubah cerita nyata yang absurd — seperti Australia yang pernah kalah perang
+sama burung emu — menjadi video Shorts/Reels 9:16 (30-35 detik): karakter kartun 2D datar
+ber-tinta yang hidup di dunia 3D berwarna, dengan *depth-of-field*, kamera meluncur, dan narasi
+energik. Pasang skill ini di AI favoritmu, lalu cukup mengetik.
+
+[![11 platform](https://img.shields.io/badge/platform-Claude__Code_·_ChatGPT_·_Gemini_·_Antigravity_·_Codex_·_Cursor_·_Windsurf_·_Aider_·_Cline_·_Roo_·_OpenCode-2ea442?style=flat)](#-platform)
+[![Engine](https://img.shields.io/badge/engine-Remotion_%2B_three.js-5252cc?style=flat)](https://www.remotion.dev)
+[![Format](https://img.shields.io/badge/format-9%C2%B716_Shorts_%2F_Reels-ff4757?style=flat)](#)
+[![Contoh](https://img.shields.io/badge/contoh-K1_·_K2_·_K3-ffa502?style=flat)](#-contoh)
+[![Status](https://img.shields.io/badge/status-siap__pakai-2ea442?style=flat)](#)
+[![CI](https://img.shields.io/github/actions/workflow/status/<kamu>/kartun-3d-ai/ci.yml?style=flat)](https://github.com/<kamu>/kartun-3d-ai/actions)
+[![Node](https://img.shields.io/badge/node-%3E%3D20-036600?style=flat)](https://nodejs.org)
+
+---
+
+## 📑 Daftar Isi
+
+1. [Kamu dapat apa](#-kamu-dapat-apa)
+2. [Platform](#-platform)
+3. [Mulai dalam 2 menit](#-mulai-dalam-2-menit)
+4. [Contoh](#-contoh)
+5. [Cara kerja](#-cara-kerja)
+6. [Prompt siap pakai](#-prompt-siap-pakai)
+7. [Isi paket](#-isi-paket)
+8. [Troubleshooting](#-troubleshooting)
+9. [Pengembangan & kontribusi](#-pengembangan--kontribusi)
+
+---
+
+## ✨ Kamu dapat apa?
+
+| | |
+|---|---|
+| 🎥 **3 contoh siap render** | K1 *Perang Emu* (33 d) · K2 *Bug Komputer* (35 d) · K3 *Napoleon vs Kelinci* (30 d) |
+| 🧠 **Aturan gaya lengkap** | hook, eskalasi 3 beat, kalimat "untungnya/sayangnya", twist, tabel shot, kamera, depth-of-field |
+| 🎨 **Engine Remotion + three.js** | karakter kartun Canvas2D, dunia 3D, post-processing, musik & SFX sintetis tanpa lisensi |
+| 🔊 **Audio otomatis** | narasi (TTS/rekaman), musik, SFX, finishing ke **-14 LUFS** (standar YouTube/TikTok) |
+| 🔌 **11 platform** | satu isi skill, adaptor per platform — tinggal pasang |
+| 📱 **Format vertikal** | 1080×1920, 30 fps, 30-35 detik, teks di area aman |
+
+## 🧰 Platform
+
+| Platform | Perintah | Render video |
+|---|---|---|
+| Claude Code | `./install.sh claude` | ✅ penuh |
+| Antigravity | `./install.sh antigravity` | ✅ penuh |
+| Gemini CLI | `./install.sh gemini` | ✅ penuh |
+| Codex | `./install.sh codex` | ✅ penuh |
+| Cursor | `./install.sh cursor` | ✅ penuh |
+| Windsurf / Devin | `./install.sh windsurf` | ✅ penuh |
+| Aider | `./install.sh aider` | ✅ penuh |
+| Cline | `./install.sh cline` | ✅ penuh |
+| Roo Code | `./install.sh roo` | ✅ penuh |
+| OpenCode | `./install.sh opencode` | ✅ penuh |
+| ChatGPT | buka [`platforms/chatgpt`](platforms/chatgpt/README.md) | ✍️ naskah + tabel shot |
+| Gemini app | copy-paste [`chat-prompt.md`](platforms/chatgpt/chat-prompt.md) | ✍️ naskah + tabel shot |
+
+> **Kenapa ChatGPT/Gemini app cuma "penulis"?** Mereka tidak menjalankan Node.js + Remotion.
+> Di sana skill ini berperan sebagai **penulis + sutradara**: riset fakta, naskah 75-90 kata,
+> tabel shot — lalu menuliskan **instruksi serah terima** yang bisa ditempel ke agent coding
+> untuk dirender. Alurnya: ChatGPT bikin naskah → Claude Code/Antigravity render.
+
+## 🚀 Mulai dalam 2 menit
+
+```bash
+git clone https://github.com/<kamu>/kartun-3d-ai.git
+cd kartun-3d-ai
+./install.sh                 # semua platform
+./install.sh claude          # atau satu platform
+```
+
+Lalu buka agent coding di folder proyek dan kirim prompt pertama:
+
+```
+Pakai skill kartun-3d. Siapin proyek dan render K1 sebagai tes (concurrency 2).
+```
+
+Lanjut dengan ceritamu:
+
+```
+Pakai skill kartun-3d. Cerita: "Kucing bernama Stubbs jadi wali kota di Alaska selama 20 tahun".
+Riset faktanya, tulis naskah 30 detik, tunjukin ke aku dulu.
+```
+
+**Prasyarat** (hanya untuk platform yang render): [Node.js 20+](https://nodejs.org) dan
+[ffmpeg](https://ffmpeg.org) terpasang di PATH.
+
+## 🎞️ Contoh
+
+| K1 · Perang Emu (1932) | K2 · Bug Komputer (1947) | K3 · Napoleon vs Kelinci (1807) |
+|---|---|---|
+| ![K1](assets/preview-K1-b.png) | ![K2](assets/preview-K2-b.png) | ![K3](assets/preview-K3-b.png) |
+
+Render ±3-6 menit per video. Karakter kartun 2D ber-tinta di dunia 3D penuh warna.
+
+## 🧠 Cara kerja
+
+```
+riset fakta → naskah 75-90 kata → narasi mp3 (TTS/rekaman, ×1,07)
+→ tabel shot → dunia 3D + karakter → overlay → cek still → render → finish (-14 LUFS)
+```
+
+1. **Riset** — satu kejadian nyata yang absurd, lengkap dengan sumber.
+2. **Naskah** — 75-90 kata (≈2,8 kata/detik): hook → setting → eskalasi 3 beat → puncak →
+   "Untungnya…/Sayangnya…" → twist. Lelucon wajib dari fakta nyata.
+3. **Narasi** — TTS (mis. ElevenLabs) atau rekaman, disimpan di `public/vo_k/<ID>.mp3`.
+4. **Tabel shot** — 10-14 shot: rentang detik, kamera, aksi, teks overlay, audio.
+5. **Animasi** — dunia 3D dibangun dari `props3d`, karakter digambar sebagai kartu `Sprite`.
+6. **Render** — Remotion merender 1080×1920 @ 30 fps, lalu `tools/finish.mjs` menormalkan
+   suara ke -14 LUFS dan memeriksa frame beku.
+
+## 💬 Prompt siap pakai
+
+Semua prompt ada di [`PROMPTS.md`](PROMPTS.md): mulai projek, cerita baru, ide topik,
+gambar karakter, dan revisi per shot ("Shot di detik 12, kameranya kedeketan…").
+
+Beberapa ide topik yang sudah terbukti lucu:
+
+- Kucing Stubbs, wali kota Talkeetna (Alaska) selama 20 tahun
+- Perang Babi 1859: AS vs Inggris gara-gara satu babi
+- Tentara Jepang yang terus "berperang" sampai 1974
+- Kaisar Norton, orang biasa yang nobatin diri jadi kaisar AS
+- Wojtek, beruang yang jadi tentara Polandia
+
+## 📦 Isi paket
+
+```
+kartun-3d-ai/
+├── SKILL.md            ← sumber kebenaran (aturan gaya + alur kerja)
+├── PROMPTS.md          ← prompt siap pakai
+├── install.sh          ← pemasang lintas platform (--list/--dry-run/--uninstall/--global)
+├── Makefile            ← make sync | test | install | zip
+├── package.json        ← npm run sync | test | install:<platform>
+├── CHANGELOG.md        ← riwayat versi
+├── CONTRIBUTING.md     ← cara menambah platform / berkontribusi
+├── THIRD-PARTY-NOTICES.md  ← lisensi dependensi template
+├── docs/PLATFORM-MATRIX.md ← matriks detail tiap platform
+├── scripts/
+│   ├── sync.py         ← bangun ulang file platform dari SKILL.md
+│   └── selftest.sh     ← tes instalasi semua platform
+├── .github/workflows/ci.yml  ← CI: cek drift + selftest
+├── .nvmrc              ← Node 20
+├── assets/             ← teaser video + gambar preview (K1/K2/K3)
+├── template/           ← engine Remotion + contoh audio (K1/K2/K3)
+├── Tutorial How To Use.pdf   ← panduan bergambar (jalur Claude Code, Windows)
+└── platforms/
+    ├── claude-code/    → ~/.claude/skills/kartun-3d/
+    ├── antigravity/    → AGENTS.md + .agents/rules/kartun-3d.md
+    ├── gemini/         → GEMINI.md
+    ├── codex/          → AGENTS.md
+    ├── opencode/       → AGENTS.md
+    ├── cursor/         → .cursor/rules/kartun-3d.mdc
+    ├── windsurf/       → .devin/rules/kartun-3d.md (fallback .windsurf/rules/)
+    ├── aider/          → CONVENTIONS.md + .aider.conf.yml
+    ├── cline/          → .clinerules (juga dipakai .roo/rules/)
+    └── chatgpt/        → Custom GPT + prompt tempel
+```
+
+## ❓ Troubleshooting
+
+| Gejala | Penyebab & solusi |
+|---|---|
+| `npm install` error peer dependency | Semua dependency sudah di-pin di `template/package.json` — install harus bersih |
+| `Error creating WebGL context` | Linux tanpa GPU → `remotion.config.ts` otomatis pakai `swangle` (override: `REMOTION_GL=angle\|swangle\|...`) |
+| `ffmpeg` tidak ditemukan | Wajib pasang ffmpeg dan pastikan ada di PATH |
+| Render lambat / RAM penuh | Gaya 3D makan RAM; tutup aplikasi berat, `--concurrency=2` |
+| Disk penuh saat render | Remotion menyalin `public/` ke temp tiap render — bersihkan `remotion-webpack-bundle-*` di folder temp |
+| Aturan tidak terbaca | Pastikan file di lokasi yang benar — lihat [`platforms/`](platforms/) masing-masing |
+
+## 🛠️ Pengembangan & kontribusi
+
+Aturan gaya hidup di **`SKILL.md`** — itu sumber kebenarannya. Setelah mengubahnya, jalankan:
+
+```bash
+python3 scripts/sync.py     # bangun ulang semua file di platforms/
+```
+
+Selalu ada dua jaring pengaman di repo ini:
+
+- **`scripts/selftest.sh`** — memasang semua platform ke folder sementara lalu memeriksa
+  setiap file yang diharapkan ada. Jalankan lokal: `bash scripts/selftest.sh`.
+- **CI** (`.github/workflows/ci.yml`) — tiap push: (1) menjalankan `sync.py` dan menolak
+  kalau ada file platform yang drift, (2) menjalankan `selftest.sh`.
+
+Kamu juga bisa ikut menambal: tambah platform baru = buat folder `platforms/<nama>/`,
+daftarkan di `scripts/sync.py` dan `install.sh`, lalu jalankan `sync.py`.
+
+Dokumen pendukung: [`CHANGELOG.md`](CHANGELOG.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) ·
+[`docs/PLATFORM-MATRIX.md`](docs/PLATFORM-MATRIX.md) · [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+
+Pintasan perintah: `make sync`, `make test`, `make install PLATFORM=claude`, `make zip`,
+atau `npm run install:gemini`. Cek `./install.sh --list` dan `./install.sh --dry-run <platform>`.
+
