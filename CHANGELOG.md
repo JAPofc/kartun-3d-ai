@@ -3,6 +3,19 @@
 Semua perubahan penting di repositori ini dicatat di sini.
 Format: [Keep a Changelog](https://keepachangelog.com/id/).
 
+## [1.1.0] — 2026-12-27
+
+### Tambah
+- **GitHub Release v1.0.0** — tag + arsip zip otomatis (workflow `release.yml`, aktif tiap tag `v*`).
+- **CI diperkuat** — job `template`: `npm ci` + `tsc --noEmit` + smoke render still K1 +
+  uji `new-story.sh`.
+- **`template/tools/new-story.sh <ID> "<topik>"`** — kerangka `naskah/<ID>.md` + `shots/<ID>.md`.
+- **`install.ps1`** — padanan Windows PowerShell (list/dry-run/uninstall/global).
+- **Template GitHub** — issue (bug/usulan) + PR template, `SECURITY.md`.
+- **GIF demo** K1/K2/K3 di `assets/`.
+- **`Dockerfile`** — environment render reproduksi (ffmpeg + Chromium deps, `swangle`).
+- **`docs/FAQ.md`** dan **`docs/PROMPTS-PER-PLATFORM.md`**.
+
 ## [1.0.0] — 2026-12-27
 
 Rilis pertama paket lintas platform.

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: FAQ & troubleshooting
+    url: https://github.com/JAPofc/kartun-3d-ai/blob/main/docs/FAQ.md
+    about: Baca dulu — kebanyakan masalah umum sudah terjawab di sini.
+  - name: Panduan publikasi platform
+    url: https://github.com/JAPofc/kartun-3d-ai/blob/main/docs/PLATFORM-MATRIX.md
+    about: Detail lokasi aturan tiap platform.

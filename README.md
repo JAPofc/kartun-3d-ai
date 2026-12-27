@@ -30,7 +30,7 @@ energik. Pasang skill ini di AI favoritmu, lalu cukup mengetik.
 5. [Cara kerja](#-cara-kerja)
 6. [Prompt siap pakai](#-prompt-siap-pakai)
 7. [Isi paket](#-isi-paket)
-8. [Troubleshooting](#-troubleshooting)
+8. [Troubleshooting & FAQ](#-troubleshooting--faq)
 9. [Pengembangan & kontribusi](#-pengembangan--kontribusi)
 
 ---
@@ -75,7 +75,13 @@ git clone https://github.com/JAPofc/kartun-3d-ai.git
 cd kartun-3d-ai
 ./install.sh                 # semua platform
 ./install.sh claude          # atau satu platform
+./install.sh --list          # daftar platform + tujuan
+./install.sh --dry-run claude
+./install.sh --uninstall claude
 ```
+
+**Windows (PowerShell):** padanannya ada di [`install.ps1`](install.ps1) — `./install.ps1 claude`
+(opsi `--list`, `--dry-run`, `--uninstall`, `-Global` juga didukung).
 
 Lalu buka agent coding di folder proyek dan kirim prompt pertama:
 
@@ -93,10 +99,14 @@ Riset faktanya, tulis naskah 30 detik, tunjukin ke aku dulu.
 **Prasyarat** (hanya untuk platform yang render): [Node.js 20+](https://nodejs.org) dan
 [ffmpeg](https://ffmpeg.org) terpasang di PATH.
 
+**Render di Docker** (opsional): `docker build -t kartun-3d .` lalu jalankan render di dalam
+container — cocok untuk VPS tanpa GPU (sudah diset `REMOTION_GL=swangle`). Lihat [`Dockerfile`](Dockerfile).
+
 ## 🎞️ Contoh
 
 | K1 · Perang Emu (1932) | K2 · Bug Komputer (1947) | K3 · Napoleon vs Kelinci (1807) |
 |---|---|---|
+| ![K1](assets/demo-K1.gif) | ![K2](assets/demo-K2.gif) | ![K3](assets/demo-K3.gif) |
 | ![K1](assets/preview-K1-b.png) | ![K2](assets/preview-K2-b.png) | ![K3](assets/preview-K3-b.png) |
 
 Render ±3-6 menit per video. Karakter kartun 2D ber-tinta di dunia 3D penuh warna.
@@ -117,10 +127,15 @@ riset fakta → naskah 75-90 kata → narasi mp3 (TTS/rekaman, ×1,07)
 6. **Render** — Remotion merender 1080×1920 @ 30 fps, lalu `tools/finish.mjs` menormalkan
    suara ke -14 LUFS dan memeriksa frame beku.
 
+💡 **Kerangka otomatis:** jalankan
+`bash template/tools/new-story.sh V4 "Kucing Stubbs jadi wali kota"` — script akan membuat
+`naskah/V4.md` (fakta + naskah) dan `shots/V4.md` (tabel shot siap isi).
+
 ## 💬 Prompt siap pakai
 
 Semua prompt ada di [`PROMPTS.md`](PROMPTS.md): mulai projek, cerita baru, ide topik,
 gambar karakter, dan revisi per shot ("Shot di detik 12, kameranya kedeketan…").
+Prompt khusus tiap platform ada di [`docs/PROMPTS-PER-PLATFORM.md`](docs/PROMPTS-PER-PLATFORM.md).
 
 Beberapa ide topik yang sudah terbukti lucu:
 
@@ -137,19 +152,31 @@ kartun-3d-ai/
 ├── SKILL.md            ← sumber kebenaran (aturan gaya + alur kerja)
 ├── PROMPTS.md          ← prompt siap pakai
 ├── install.sh          ← pemasang lintas platform (--list/--dry-run/--uninstall/--global)
+├── install.ps1         ← padanan Windows PowerShell
 ├── Makefile            ← make sync | test | install | zip
 ├── package.json        ← npm run sync | test | install:<platform>
+├── Dockerfile          ← render environment (Remotion + ffmpeg), swangle default
 ├── CHANGELOG.md        ← riwayat versi
 ├── CONTRIBUTING.md     ← cara menambah platform / berkontribusi
+├── SECURITY.md         ← cara lapor kerentanan
 ├── THIRD-PARTY-NOTICES.md  ← lisensi dependensi template
-├── docs/PLATFORM-MATRIX.md ← matriks detail tiap platform
+├── docs/
+│   ├── PLATFORM-MATRIX.md     ← matriks detail tiap platform
+│   ├── PROMPTS-PER-PLATFORM.md← prompt khusus tiap platform
+│   ├── FAQ.md                 ← FAQ & troubleshooting lanjutan
+│   └── PUBLISH.md             ← panduan publikasi GitHub
 ├── scripts/
 │   ├── sync.py         ← bangun ulang file platform dari SKILL.md
 │   └── selftest.sh     ← tes instalasi semua platform
-├── .github/workflows/ci.yml  ← CI: cek drift + selftest
+├── .github/
+│   ├── workflows/ci.yml      ← CI: drift + selftest + tsc + smoke render
+│   ├── workflows/release.yml ← zip otomatis tiap tag v*
+│   ├── ISSUE_TEMPLATE/       ← template bug & usulan
+│   └── PULL_REQUEST_TEMPLATE.md
 ├── .nvmrc              ← Node 20
-├── assets/             ← teaser video + gambar preview (K1/K2/K3)
+├── assets/             ← teaser + GIF demo + gambar preview (K1/K2/K3)
 ├── template/           ← engine Remotion + contoh audio (K1/K2/K3)
+│   └── tools/new-story.sh   ← kerangka naskah + tabel shot
 ├── Tutorial How To Use.pdf   ← panduan bergambar (jalur Claude Code, Windows)
 └── platforms/
     ├── claude-code/    → ~/.claude/skills/kartun-3d/
@@ -164,7 +191,9 @@ kartun-3d-ai/
     └── chatgpt/        → Custom GPT + prompt tempel
 ```
 
-## ❓ Troubleshooting
+## ❓ Troubleshooting & FAQ
+
+Ringkasan cepat di sini; daftar lengkapnya ada di [`docs/FAQ.md`](docs/FAQ.md).
 
 | Gejala | Penyebab & solusi |
 |---|---|

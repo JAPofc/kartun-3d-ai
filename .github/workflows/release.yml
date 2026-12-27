@@ -1,0 +1,24 @@
+name: Rilis
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Publikasikan rilis + arsip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Arsip sumber
+        run: git archive --format=zip -o kartun-3d-ai.zip HEAD
+      - name: Publikasikan
+        uses: softprops/action-gh-release@v2
+        with:
+          files: kartun-3d-ai.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true

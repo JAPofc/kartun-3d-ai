@@ -25,3 +25,23 @@ jobs:
       - uses: actions/checkout@v4
       - name: Selftest
         run: bash scripts/selftest.sh
+
+  template:
+    name: Template — install, tipe, render still
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: npm ci
+        working-directory: template
+        run: npm ci
+      - name: TypeScript check
+        working-directory: template
+        run: npx tsc --noEmit
+      - name: Smoke render still K1
+        working-directory: template
+        run: npx remotion still src/index.tsx K1 out/ci-still.png --frame=150 --concurrency=2
+      - name: Selftest kerangka cerita
+        run: bash template/tools/new-story.sh CI "Cerita uji" && test -f template/naskah/CI.md && test -f template/shots/CI.md && rm -rf template/naskah template/shots
