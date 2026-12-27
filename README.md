@@ -244,8 +244,14 @@ daftarkan di `scripts/sync.py` dan `install.sh`, lalu jalankan `sync.py`.
 (`.github/dependabot.yml`).
 
 Dokumen pendukung: [`CHANGELOG.md`](CHANGELOG.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) ·
-[`docs/PLATFORM-MATRIX.md`](docs/PLATFORM-MATRIX.md) · [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+[`docs/PLATFORM-MATRIX.md`](docs/PLATFORM-MATRIX.md) · [`docs/QA.md`](docs/QA.md) · [`FAILURES.md`](FAILURES.md) ·
+[`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) · [`LICENSE`](LICENSE).
 
 Pintasan perintah: `make sync`, `make test`, `make install PLATFORM=claude`, `make zip`,
 atau `npm run install:gemini`. Cek `./install.sh --list` dan `./install.sh --dry-run <platform>`.
 
+## 📄 Lisensi
+
+Hak cipta © 2026 JAPofc. Boleh dipakai dan dibagikan untuk tujuan **non-komersial** dengan atribusi
+(nama JAPofc dan tautan repo ini). Tidak boleh dijual atau diperjualbelikan. Teks lengkap ada di
+[`LICENSE`](LICENSE).

@@ -23,5 +23,6 @@
     "install:jetbrains": "bash install.sh jetbrains",
     "install:devin": "bash install.sh devin",
     "repair:claude": "bash install.sh --repair claude"
-  }
+  },
+  "license": "SEE LICENSE IN LICENSE"
 }
