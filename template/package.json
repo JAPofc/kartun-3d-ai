@@ -11,7 +11,7 @@
     "@remotion/renderer": "4.0.540",
     "@remotion/three": "4.0.540",
     "postprocessing": "6.37.3",
-    "react": "19.1.0",
+    "react": "19.3.1",
     "react-dom": "19.1.0",
     "remotion": "4.0.540",
     "three": "0.176.0",
@@ -19,7 +19,7 @@
     "world-atlas": "2.0.2"
   },
   "devDependencies": {
-    "@types/react": "19.1.0",
+    "@types/react": "19.3.4",
     "@types/three": "0.176.0",
     "typescript": "5.8.3"
   },
