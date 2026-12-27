@@ -16,7 +16,7 @@ energik. Pasang skill ini di AI favoritmu, lalu cukup mengetik.
 [![Format](https://img.shields.io/badge/format-9%C2%B716_Shorts_%2F_Reels-ff4757?style=flat)](#)
 [![Contoh](https://img.shields.io/badge/contoh-K1_·_K2_·_K3-ffa502?style=flat)](#-contoh)
 [![Status](https://img.shields.io/badge/status-siap__pakai-2ea442?style=flat)](#)
-[![CI](https://img.shields.io/github/actions/workflow/status/<kamu>/kartun-3d-ai/ci.yml?style=flat)](https://github.com/<kamu>/kartun-3d-ai/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/caltcoder/kartun-3d-ai/ci.yml?style=flat)](https://github.com/caltcoder/kartun-3d-ai/actions)
 [![Node](https://img.shields.io/badge/node-%3E%3D20-036600?style=flat)](https://nodejs.org)
 
 ---
@@ -71,7 +71,7 @@ energik. Pasang skill ini di AI favoritmu, lalu cukup mengetik.
 ## 🚀 Mulai dalam 2 menit
 
 ```bash
-git clone https://github.com/<kamu>/kartun-3d-ai.git
+git clone https://github.com/caltcoder/kartun-3d-ai.git
 cd kartun-3d-ai
 ./install.sh                 # semua platform
 ./install.sh claude          # atau satu platform
