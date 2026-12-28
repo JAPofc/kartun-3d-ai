@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KELUARGA = {"kartun", "kertas-dan-cetak", "3d-dan-sinematik", "grafik-dan-data", "ui-dan-tipografi", "piksel-dan-ascii"}
-MESIN = {"kartun-3d", "baru"}
+MESIN = {"kartun-3d", "kertas", "baru"}
 GRADE = {"day", "golden", "custom"}
 WAJIB = ["id", "nama", "keluarga", "mesin", "grade", "garis", "tekstur", "palet", "kamera", "ringkas"]
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
@@ -31,8 +31,8 @@ def main():
             if not isinstance(v, (int, float)) or not 0 <= v <= 1: errs.append(f"{gid}: {k} harus 0..1")
         p = g.get("palet", [])
         if len(p) != 3 or not all(HEX.match(c) for c in p): errs.append(f"{gid}: palet harus 3 hex")
-    kartun = [g["id"] for g in gaya if g.get("mesin") == "kartun-3d"]
-    print(f"{len(gaya)} gaya · siap render dengan engine sekarang: {len(kartun)} · menunggu renderer baru: {len(gaya)-len(kartun)}")
+    siap = [g["id"] for g in gaya if g.get("mesin") in ("kartun-3d", "kertas")]
+    print(f"{len(gaya)} gaya · siap render dengan engine sekarang: {len(siap)} · menunggu renderer baru: {len(gaya)-len(siap)}")
     if errs:
         print("GAGAL:"); [print("  -", e) for e in errs]; return 1
     print("KATALOG VALID ✅"); return 0

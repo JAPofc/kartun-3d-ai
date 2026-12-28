@@ -7,7 +7,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/id/).
 
 ### Tambah
 - Preset 6 gaya kartun di engine (`LOOK-<id>` pada `src/index.tsx`, `LOOKS` di `grade.ts`) dengan pratinjau still. K1–K3 tidak berubah (diverifikasi 0,000% selisih terhadap baseline).
-- `styles/catalog.json` — katalog 24 gaya (6 kartun siap render, 18 menunggu renderer baru) +
+- `styles/catalog.json` — katalog 24 gaya (11 siap render: 6 kartun + 5 kertas; 13 menunggu renderer baru) +
   `scripts/validate_styles.py`. Gambar contoh dan video belum dibuat.
 - `LICENSE` — non-komersial dengan atribusi (JAPofc). `docs/QA.md`, `FAILURES.md`.
 - Pencahayaan malam untuk `kartun-neon-malam` (preset `night` di engine, langit malam lewat `scene.background`).

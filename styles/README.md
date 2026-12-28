@@ -9,7 +9,7 @@ Validasi: `python3 scripts/validate_styles.py` (juga dijalankan oleh `scripts/se
 |---|---|
 | `id` | slug unik, dipakai sebagai nama folder dan nama preset nanti |
 | `keluarga` | salah satu dari 6 keluarga (kartun, kertas-dan-cetak, 3d-dan-sinematik, grafik-dan-data, ui-dan-tipografi, piksel-dan-ascii) |
-| `mesin` | `kartun-3d` = bisa dibuat sebagai preset di engine yang sudah ada; `baru` = butuh renderer baru |
+| `mesin` | `kartun-3d` = preset di engine kartun; `kertas` = renderer kertas-dan-cetak (`PAPER-<id>`); `baru` = butuh renderer baru |
 | `grade` | preset warna: `day`, `golden`, atau `custom` (palet tersendiri) |
 | `garis` | ketebalan garis tinta, 0 = tanpa garis |
 | `tekstur` | intensitas butir/tekstur, 0 = bersih |
@@ -21,7 +21,7 @@ Validasi: `python3 scripts/validate_styles.py` (juga dijalankan oleh `scripts/se
 - **6 gaya kartun** (`mesin: kartun-3d`) bisa dibuat sebagai preset di engine yang sudah ada.
 - **5 gaya kertas-dan-cetak** (`mesin: baru`) punya renderer sendiri di `template/src/paper/PaperScene.tsx`
   (komposisi `PAPER-<id>`). Lihat pratinjau di bawah.
-- **13 gaya lain** butuh renderer baru. Tiap keluarga butuh pekerjaan sendiri. Contoh: kertas
+- **13 gaya lain** (`mesin: baru`) butuh renderer baru. Tiap keluarga butuh pekerjaan sendiri. Contoh: kertas
   perlu lapisan bayangan dan potongan, grafik perlu pembacaan data, piksel perlu sprite.
 
 ## Yang belum ada
@@ -38,11 +38,11 @@ Gambar ada di `template/snapshots/styles/`. Dibuat dengan `npx remotion still sr
 | kartun-siang | tampak sebagai siang cerah | acuan |
 | kartun-senja | lebih hangat, jingga | berhasil |
 | kartun-pastel | lebih pucat, kontras rendah | berhasil |
-| kartun-neon-malam | malam indigo, sudah terbaca | langit malam diisi lewat `scene.background`. Blur lensa masih kuat dan garis hampir tidak terlihat |
+| kartun-neon-malam | malam indigo, sudah terbaca | langit malam diisi lewat `scene.background`. Blur lensa juga ada di baseline K1, jadi itu karakter engine, bukan bug malam |
 | kartun-retro-70 | mirip siang, sedikit lebih hangat | perbedaan kecil |
 | kartun-komik-cetak | mirip siang, lebih jenuh, grain kasar | garis tebal & halftone belum terlihat jelas, meski ink dan grain sudah terhubung |
 
-Perbaikan yang masih terbuka: blur dan garis pada neon-malam, serta garis komik-cetak yang belum tegas.
+Perbaikan yang masih terbuka: garis komik-cetak yang belum tegas (karakter engine, belum ada perbaikan lanjutan).
 
 ## Pratinjau gaya kertas-dan-cetak (`PAPER-<id>`, frame 75, skala 0,5)
 
