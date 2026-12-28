@@ -10,6 +10,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/id/).
 - `styles/catalog.json` — katalog 24 gaya (6 kartun siap render, 18 menunggu renderer baru) +
   `scripts/validate_styles.py`. Gambar contoh dan video belum dibuat.
 - `LICENSE` — non-komersial dengan atribusi (JAPofc). `docs/QA.md`, `FAILURES.md`.
+- Pencahayaan malam untuk `kartun-neon-malam` (preset `night` di engine, langit malam lewat `scene.background`).
+- `tekstur` dan `garis` dari katalog masuk ke engine (grain dan lebar garis).
+- Renderer kertas-dan-cetak: `PAPER-potongan-kertas`, `PAPER-kolase-majalah`, `PAPER-blueprint`, `PAPER-papan-tulis`, `PAPER-zine-riso`.
 
 ## [1.2.1] — 2026-12-28
 
