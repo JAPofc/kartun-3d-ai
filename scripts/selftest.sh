@@ -61,6 +61,9 @@ check "$TMP/h2/.gemini/config/rules/kartun-3d.md"     "Antigravity  -> global"
 check "$TMP/h2/.codex/AGENTS.md"                      "Codex        -> global"
 check "$TMP/h2/.config/opencode/AGENTS.md"            "OpenCode     -> global"
 
+echo "== katalog gaya =="
+python3 "$PKG/scripts/validate_styles.py" >/dev/null && echo "  ✅ katalog 24 gaya valid" || { echo "  ❌ katalog gaya tidak valid"; fail=1; }
+
 echo "== isi file platform =="
 grep -q "kartun 3D" "$TMP/p/CONVENTIONS.md" && echo "  ✅ CONVENTIONS.md berisi aturan" || { echo "  ❌ CONVENTIONS.md kosong"; fail=1; }
 grep -q "model_decision" "$TMP/p/.devin/rules/kartun-3d.md" && echo "  ✅ Windsurf rule berfrontmatter" || { echo "  ❌ Windsurf frontmatter hilang"; fail=1; }

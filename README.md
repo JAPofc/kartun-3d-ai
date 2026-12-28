@@ -244,7 +244,7 @@ daftarkan di `scripts/sync.py` dan `install.sh`, lalu jalankan `sync.py`.
 (`.github/dependabot.yml`).
 
 Dokumen pendukung: [`CHANGELOG.md`](CHANGELOG.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) ·
-[`docs/PLATFORM-MATRIX.md`](docs/PLATFORM-MATRIX.md) · [`docs/QA.md`](docs/QA.md) · [`FAILURES.md`](FAILURES.md) ·
+[`docs/PLATFORM-MATRIX.md`](docs/PLATFORM-MATRIX.md) · [`docs/QA.md`](docs/QA.md) · [`FAILURES.md`](FAILURES.md) · [`styles/`](styles/README.md) ·
 [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) · [`LICENSE`](LICENSE).
 
 Pintasan perintah: `make sync`, `make test`, `make install PLATFORM=claude`, `make zip`,

@@ -1,0 +1,398 @@
+{
+  "versi": 1,
+  "jumlah": 24,
+  "keluarga": [
+    "3d-dan-sinematik",
+    "grafik-dan-data",
+    "kartun",
+    "kertas-dan-cetak",
+    "piksel-dan-ascii",
+    "ui-dan-tipografi"
+  ],
+  "gaya": [
+    {
+      "id": "kartun-siang",
+      "nama": "Kartun siang cerah",
+      "keluarga": "kartun",
+      "mesin": "kartun-3d",
+      "grade": "day",
+      "garis": 0.6,
+      "tekstur": 0.1,
+      "palet": [
+        "#f08a2c",
+        "#3b5b9a",
+        "#ffe2c2"
+      ],
+      "kamera": "push-in lembut",
+      "ringkas": "Warna cerah, bayangan tegas, cocok untuk cerita ringan."
+    },
+    {
+      "id": "kartun-senja",
+      "nama": "Kartun senja hangat",
+      "keluarga": "kartun",
+      "mesin": "kartun-3d",
+      "grade": "golden",
+      "garis": 0.6,
+      "tekstur": 0.12,
+      "palet": [
+        "#e8862a",
+        "#7a3e5c",
+        "#ffd9a8"
+      ],
+      "kamera": "luncuran lambat",
+      "ringkas": "Cahaya jingga, suasana sore, cocok untuk kisah sejarah."
+    },
+    {
+      "id": "kartun-pastel",
+      "nama": "Kartun pastel",
+      "keluarga": "kartun",
+      "mesin": "kartun-3d",
+      "grade": "custom",
+      "garis": 0.3,
+      "tekstur": 0.05,
+      "palet": [
+        "#f6c6d0",
+        "#b9d8e8",
+        "#fff3e0"
+      ],
+      "kamera": "statis dengan potongan",
+      "ringkas": "Saturasi rendah, garis tipis, terasa lembut."
+    },
+    {
+      "id": "kartun-neon-malam",
+      "nama": "Kartun neon malam",
+      "keluarga": "kartun",
+      "mesin": "kartun-3d",
+      "grade": "custom",
+      "garis": 0.8,
+      "tekstur": 0.15,
+      "palet": [
+        "#ff3da8",
+        "#2ee6e6",
+        "#14091f"
+      ],
+      "kamera": "push-in cepat",
+      "ringkas": "Latar gelap, cahaya magenta dan cyan, untuk cerita misteri."
+    },
+    {
+      "id": "kartun-retro-70",
+      "nama": "Kartun retro 70-an",
+      "keluarga": "kartun",
+      "mesin": "kartun-3d",
+      "grade": "custom",
+      "garis": 0.7,
+      "tekstur": 0.35,
+      "palet": [
+        "#d9822b",
+        "#e9d8a6",
+        "#7a4a2b"
+      ],
+      "kamera": "potongan sinkron ketukan",
+      "ringkas": "Warna krem dan oranye, butir film tampak jelas."
+    },
+    {
+      "id": "kartun-komik-cetak",
+      "nama": "Komik cetak",
+      "keluarga": "kartun",
+      "mesin": "kartun-3d",
+      "grade": "custom",
+      "garis": 1.0,
+      "tekstur": 0.5,
+      "palet": [
+        "#111111",
+        "#e63946",
+        "#f1faee"
+      ],
+      "kamera": "potongan tajam",
+      "ringkas": "Garis tebal, titik halftone, dua warna utama."
+    },
+    {
+      "id": "potongan-kertas",
+      "nama": "Potongan kertas",
+      "keluarga": "kertas-dan-cetak",
+      "mesin": "baru",
+      "grade": "day",
+      "garis": 0.0,
+      "tekstur": 0.2,
+      "palet": [
+        "#f4ecd8",
+        "#d1495b",
+        "#2d6a4f"
+      ],
+      "kamera": "geser antar potongan",
+      "ringkas": "Setiap objek seperti kertas bertumpuk dengan bayangan tipis."
+    },
+    {
+      "id": "kolase-majalah",
+      "nama": "Kolase majalah",
+      "keluarga": "kertas-dan-cetak",
+      "mesin": "baru",
+      "grade": "day",
+      "garis": 0.4,
+      "tekstur": 0.45,
+      "palet": [
+        "#fefae0",
+        "#264653",
+        "#e76f51"
+      ],
+      "kamera": "potongan kasar",
+      "ringkas": "Potongan foto dan teks tempelan, gaya kliping."
+    },
+    {
+      "id": "blueprint",
+      "nama": "Cetak biru",
+      "keluarga": "kertas-dan-cetak",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.5,
+      "tekstur": 0.1,
+      "palet": [
+        "#1d3f8f",
+        "#e8f1ff",
+        "#7fb2ff"
+      ],
+      "kamera": "pan teknis",
+      "ringkas": "Latar biru, garis putih, anotasi ukuran."
+    },
+    {
+      "id": "papan-tulis",
+      "nama": "Papan tulis",
+      "keluarga": "kertas-dan-cetak",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.6,
+      "tekstur": 0.3,
+      "palet": [
+        "#2b3a33",
+        "#f7f7f2",
+        "#f4d35e"
+      ],
+      "kamera": "statis, tangan menulis",
+      "ringkas": "Kapur di papan hijau, gambar tumbuh saat ditulis."
+    },
+    {
+      "id": "zine-riso",
+      "nama": "Zine dua warna",
+      "keluarga": "kertas-dan-cetak",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.9,
+      "tekstur": 0.55,
+      "palet": [
+        "#ff5a5f",
+        "#1b998b",
+        "#f8f4e3"
+      ],
+      "kamera": "potongan tangan",
+      "ringkas": "Cetak dua warna dengan sedikit salah register."
+    },
+    {
+      "id": "diorama-miniatur",
+      "nama": "Diorama miniatur",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "golden",
+      "garis": 0.0,
+      "tekstur": 0.1,
+      "palet": [
+        "#8fb996",
+        "#f2cc8f",
+        "#3d405b"
+      ],
+      "kamera": "pergeseran tilt-shift",
+      "ringkas": "Dunia kecil dengan blur tepi, seperti maket."
+    },
+    {
+      "id": "claymation",
+      "nama": "Claymation",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "day",
+      "garis": 0.0,
+      "tekstur": 0.25,
+      "palet": [
+        "#e9c46a",
+        "#e76f51",
+        "#2a9d8f"
+      ],
+      "kamera": "gerak stop-motion",
+      "ringkas": "Bentuk dari tanah liat, sambungan tampak, gerak patah-patah."
+    },
+    {
+      "id": "low-poly-ps1",
+      "nama": "Low-poly PS1",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.4,
+      "palet": [
+        "#6b705c",
+        "#cb997e",
+        "#ddbea9"
+      ],
+      "kamera": "goyang kecil, jitter",
+      "ringkas": "Poligon kasar, tekstur buram, gaya konsol lama."
+    },
+    {
+      "id": "produk-putar",
+      "nama": "Produk berputar",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "day",
+      "garis": 0.0,
+      "tekstur": 0.05,
+      "palet": [
+        "#f8f9fa",
+        "#212529",
+        "#e63946"
+      ],
+      "kamera": "orbit 360 derajat",
+      "ringkas": "Satu objek berputar di latar polos, gaya iklan produk."
+    },
+    {
+      "id": "garis-grafik",
+      "nama": "Garis grafik",
+      "keluarga": "grafik-dan-data",
+      "mesin": "baru",
+      "grade": "day",
+      "garis": 0.0,
+      "tekstur": 0.0,
+      "palet": [
+        "#ffffff",
+        "#0d6efd",
+        "#dc3545"
+      ],
+      "kamera": "statis",
+      "ringkas": "Garis naik-turun dengan angka yang muncul bersamaan."
+    },
+    {
+      "id": "peringkat-batang",
+      "nama": "Balapan batang",
+      "keluarga": "grafik-dan-data",
+      "mesin": "baru",
+      "grade": "day",
+      "garis": 0.0,
+      "tekstur": 0.0,
+      "palet": [
+        "#264653",
+        "#2a9d8f",
+        "#e9c46a"
+      ],
+      "kamera": "statis",
+      "ringkas": "Batang saling menyalip seiring waktu."
+    },
+    {
+      "id": "peta-rute",
+      "nama": "Peta rute",
+      "keluarga": "grafik-dan-data",
+      "mesin": "baru",
+      "grade": "day",
+      "garis": 0.3,
+      "tekstur": 0.05,
+      "palet": [
+        "#f1faee",
+        "#457b9d",
+        "#e63946"
+      ],
+      "kamera": "zoom ke rute",
+      "ringkas": "Peta datar dengan jalur yang digambar bertahap."
+    },
+    {
+      "id": "linimasa",
+      "nama": "Linimasa",
+      "keluarga": "grafik-dan-data",
+      "mesin": "baru",
+      "grade": "day",
+      "garis": 0.2,
+      "tekstur": 0.05,
+      "palet": [
+        "#faf3dd",
+        "#3a506b",
+        "#c8553d"
+      ],
+      "kamera": "geser horizontal",
+      "ringkas": "Garis waktu dengan kejadian muncul satu per satu."
+    },
+    {
+      "id": "teks-kinetik-hitam",
+      "nama": "Teks kinetik di hitam",
+      "keluarga": "ui-dan-tipografi",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.0,
+      "palet": [
+        "#000000",
+        "#ffffff",
+        "#ffd60a"
+      ],
+      "kamera": "teks bergerak",
+      "ringkas": "Kata-kata besar yang masuk dan keluar sesuai ketukan."
+    },
+    {
+      "id": "hud-siber",
+      "nama": "HUD siber",
+      "keluarga": "ui-dan-tipografi",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.5,
+      "tekstur": 0.15,
+      "palet": [
+        "#00ff9c",
+        "#0b132b",
+        "#5bc0be"
+      ],
+      "kamera": "pan seperti layar",
+      "ringkas": "Antarmuka futuristik dengan bingkai dan data kecil."
+    },
+    {
+      "id": "kaca-aurora",
+      "nama": "Kaca aurora",
+      "keluarga": "ui-dan-tipografi",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.1,
+      "palet": [
+        "#7b2ff7",
+        "#00c6ff",
+        "#ffffff"
+      ],
+      "kamera": "pergeseran lembut",
+      "ringkas": "Panel kaca transparan dengan cahaya aurora."
+    },
+    {
+      "id": "piksel-16bit",
+      "nama": "Piksel 16-bit",
+      "keluarga": "piksel-dan-ascii",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.0,
+      "palet": [
+        "#222034",
+        "#e55039",
+        "#6abe30"
+      ],
+      "kamera": "potongan per sprite",
+      "ringkas": "Sprite kecil dengan palet terbatas."
+    },
+    {
+      "id": "ascii-kode",
+      "nama": "ASCII kode",
+      "keluarga": "piksel-dan-ascii",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.0,
+      "palet": [
+        "#000000",
+        "#33ff33",
+        "#ffffff"
+      ],
+      "kamera": "statis, huruf berjatuhan",
+      "ringkas": "Gambar dari karakter teks, gaya terminal."
+    }
+  ]
+}
