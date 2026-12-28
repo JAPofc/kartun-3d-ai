@@ -19,12 +19,14 @@ Validasi: `python3 scripts/validate_styles.py` (juga dijalankan oleh `scripts/se
 ## Status saat ini
 
 - **6 gaya kartun** (`mesin: kartun-3d`) bisa dibuat sebagai preset di engine yang sudah ada.
-- **18 gaya lain** butuh renderer baru. Tiap keluarga butuh pekerjaan sendiri. Contoh: kertas
+- **5 gaya kertas-dan-cetak** (`mesin: baru`) punya renderer sendiri di `template/src/paper/PaperScene.tsx`
+  (komposisi `PAPER-<id>`). Lihat pratinjau di bawah.
+- **13 gaya lain** butuh renderer baru. Tiap keluarga butuh pekerjaan sendiri. Contoh: kertas
   perlu lapisan bayangan dan potongan, grafik perlu pembacaan data, piksel perlu sprite.
 
 ## Yang belum ada
 
-- Gambar contoh (still) untuk 18 gaya non-kartun. Enam gaya kartun sudah punya pratinjau (lihat bawah).
+- Gambar contoh (still) untuk 13 gaya non-kartun lain. Enam gaya kartun dan lima gaya kertas sudah punya pratinjau (lihat bawah).
 - Video contoh 24 detik. Menunggu mesin render yang lebih kuat (lihat `FAILURES.md`).
 
 ## Pratinjau gaya kartun (K1, frame 150, skala 0,5)
@@ -36,8 +38,22 @@ Gambar ada di `template/snapshots/styles/`. Dibuat dengan `npx remotion still sr
 | kartun-siang | tampak sebagai siang cerah | acuan |
 | kartun-senja | lebih hangat, jingga | berhasil |
 | kartun-pastel | lebih pucat, kontras rendah | berhasil |
-| kartun-neon-malam | **belum terasa malam** | grading tidak bisa mengubah pencahayaan siang; perlu pencahayaan malam di engine |
+| kartun-neon-malam | malam indigo, sudah terbaca | langit malam diisi lewat `scene.background`. Blur lensa masih kuat dan garis hampir tidak terlihat |
 | kartun-retro-70 | mirip siang, sedikit lebih hangat | perbedaan kecil |
-| kartun-komik-cetak | mirip siang, lebih jenuh | garis tebal & halftone belum ada (ink/grain belum dipasang) |
+| kartun-komik-cetak | mirip siang, lebih jenuh, grain kasar | garis tebal & halftone belum terlihat jelas, meski ink dan grain sudah terhubung |
 
-Perbaikan yang masih terbuka: pencahayaan malam, dan menghubungkan `garis` serta `tekstur` ke engine.
+Perbaikan yang masih terbuka: blur dan garis pada neon-malam, serta garis komik-cetak yang belum tegas.
+
+## Pratinjau gaya kertas-dan-cetak (`PAPER-<id>`, frame 75, skala 0,5)
+
+Gambar ada di `template/snapshots/styles/paper-<id>.png`. Satu adegan SVG yang sama untuk kelima gaya.
+
+| Gaya | Cara gambar | Catatan |
+|---|---|---|
+| potongan-kertas | isi rata, bayangan jatuh, tekstur kertas | berhasil |
+| kolase-majalah | tempelan putih miring, pita judul | berhasil |
+| blueprint | garis putih tergambar, latar grid biru | berhasil |
+| papan-tulis | garis kapur (displacement) di latar hijau tua | berhasil, tepi kapur masih lembut |
+| zine-riso | dua warna, halftone, salah register | berhasil |
+
+Belum ada: video kertas, uji di perangkat lain (font serif dan mono bergantung pada sistem).

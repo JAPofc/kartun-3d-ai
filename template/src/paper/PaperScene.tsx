@@ -73,8 +73,8 @@ export const PaperScene: React.FC<{look: PaperLook}> = ({look}) => {
         {/* matahari */}
         <g filter={look === 'potongan-kertas' ? 'url(#shadow)' : look === 'papan-tulis' ? 'url(#chalk)' : undefined}>
           {s.line
-            ? <circle cx="800" cy="380" r="140" {...lineProps} />
-            : <circle cx="800" cy="380" r="140" fill={s.accent} style={look === 'zine-riso' ? {mixBlendMode: 'multiply'} : undefined} />}
+            ? <circle cx="800" cy="540" r="130" {...lineProps} />
+            : <circle cx="800" cy="540" r="130" fill={s.accent} style={look === 'zine-riso' ? {mixBlendMode: 'multiply'} : undefined} />}
         </g>
 
         {/* tanah */}
@@ -114,9 +114,9 @@ export const PaperScene: React.FC<{look: PaperLook}> = ({look}) => {
 
         {/* judul */}
         {look === 'kolase-majalah' && (
-          <rect x="120" y="170" width="620" height="150" fill="#e76f51" transform="rotate(-2 430 245)" />
+          <rect x="40" y="170" width="1000" height="150" fill="#e76f51" transform="rotate(-2 540 245)" />
         )}
-        <text x="120" y="290" fontSize="96" fontWeight="700" fontFamily="Georgia, DejaVu Serif, serif"
+        <text x="60" y="290" fontSize="84" fontWeight="700" fontFamily="Georgia, DejaVu Serif, serif"
               fill={look === 'kolase-majalah' ? '#fff' : s.title} opacity={interpolate(f, [0, 20], [0, 1], {extrapolateRight: 'clamp'})}
               style={look === 'papan-tulis' ? {filter: 'url(#chalk)'} : undefined}>
           Perang Emu 1932
