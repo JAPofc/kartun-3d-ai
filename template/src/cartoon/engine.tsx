@@ -10,14 +10,15 @@ import { EffectComposer } from "@react-three/postprocessing";
 import { BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode } from "postprocessing";
 import { InkPass, noInkFallback, NOINK } from "./lib/ink";
 import { LensBlur } from "./lib/lensblur";
-import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./lib/grade";
-import { LIGHTS, LOOK } from "./lib/lights";
+import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor, lookFx } from "./lib/grade";
+import { GrainEffect } from "./lib/lensblur";
+import { LIGHTS, LOOK, LightName } from "./lib/lights";
 import { TONE, CHAR, twoTone, untone } from "./lib/shade";
 import { cardShade, CARD_K } from "./lib/cardshade";
 import { Pen } from "./lib/toon";
 
 export const FPS = 30;
-export type Light = "day" | "golden";
+export type Light = LightName;
 export type V3 = [number, number, number];
 export type Shot = { pos: V3; look: V3; fov: number; roll?: number; light: Light; cInf: number; focus?: V3; sunAz?: number; sunEl?: number };
 export interface Story {
@@ -108,6 +109,12 @@ export class FxCard {
   hide() { this.mesh.visible = false; }
 }
 
+/** lebar garis dari gaya kartun (garis 0..1 di katalog, dipetakan ke pengali 0.6..1.4) */
+const lookInk = () => {
+  const f = lookFx();
+  return f ? { widthNear: 5.1 * f.ink, widthFar: 3.3 * f.ink } : {};
+};
+
 // ---------------- sky ----------------
 const skyMaterial = (light: Light) => {
   const s = LOOK[light].sky, cols = s.c.map((c) => untone(c));
@@ -143,13 +150,14 @@ const Inner: React.FC<{ story: Story }> = ({ story }) => {
     sun.shadow.mapSize.set(2048, 2048); const sc = sun.shadow.camera; sc.left = -28; sc.right = 28; sc.top = 28; sc.bottom = -28; sc.near = 1; sc.far = 200;
     const hemi = new THREE.HemisphereLight("#dcecff", "#b49a78", 0.55);
     root.add(sun, sun.target, hemi);
-    const skies = { day: new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), skyMaterial("day")), golden: new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), skyMaterial("golden")) };
+    const skies = { day: new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), skyMaterial("day")), golden: new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), skyMaterial("golden")), night: new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), skyMaterial("night")) };
     Object.values(skies).forEach((s) => { s.layers.set(NOINK); s.renderOrder = -1; root.add(s); });
     return { root, sun, hemi, skies };
   }, [story]);
   const fx = useMemo(() => ({
-    ink: new InkPass(scene, cam), lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }), bloom: makeBloom(),
+    ink: new InkPass(scene, cam, lookInk()), lens: new LensBlur({ maxCoC: 24, nearScale: 1.2 }), bloom: makeBloom(),
     tone: new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL }), grade: new GradeEffect(GRADES.day, GRADE_STRENGTH.day),
+    grain: new GrainEffect({ amount: 0 }),
   }), [cam, scene]);
   useEffect(() => () => fx.ink.dispose(), [fx]);
   useEffect(() => { gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; }, [gl]);
@@ -161,16 +169,22 @@ const Inner: React.FC<{ story: Story }> = ({ story }) => {
       <primitive object={fx.bloom} dispose={null} />
       <primitive object={fx.tone} dispose={null} />
       <primitive object={fx.grade} dispose={null} />
+      <primitive object={fx.grain} dispose={null} />
     </EffectComposer>
   ), [fx]);
 
   // camera
-  const s = story.shot(t), L = LIGHTS[s.light], W = LOOK[s.light];
+  const s = story.shot(t);
+  const lf = lookFx();                                  // gaya kartun aktif (null = perilaku lama)
+  const light: Light = (lf?.light as Light | undefined) ?? s.light;
+  const L = LIGHTS[light], W = LOOK[light];
   cam.position.set(...s.pos); cam.up.set(0, 1, 0); cam.lookAt(...s.look);
   if (s.roll) cam.rotateZ((s.roll * Math.PI) / 180);
   cam.fov = s.fov; cam.near = 0.15; cam.far = 1500; cam.updateProjectionMatrix();
-  world.skies.day.visible = s.light === "day"; world.skies.golden.visible = s.light === "golden";
-  world.skies.day.position.copy(cam.position); world.skies.golden.position.copy(cam.position);
+  for (const k of ["day", "golden", "night"] as const) { world.skies[k].visible = light === k; world.skies[k].position.copy(cam.position); }
+  fx.grain.amount = lf?.grain ?? 0;
+  // langit malam: sphere langit ada di layer NOINK (tidak tampil di kamera utama), jadi isi latar scene langsung
+  scene.background = light === "night" ? untone(LOOK.night.sky.c[1]) : null;
   // sun: camera-relative azimuth/elevation (0 = straight ahead = backlight, +90 = screen right)
   cam.getWorldDirection(fwd); fwd.y = 0; fwd.normalize(); right.crossVectors(fwd, up).normalize();
   const az = ((s.sunAz ?? L.az) * Math.PI) / 180, el = ((s.sunEl ?? L.el) * Math.PI) / 180;
@@ -190,7 +204,7 @@ const Inner: React.FC<{ story: Story }> = ({ story }) => {
   noInkFallback(world.root);
   fpt.set(...(s.focus ?? s.look)); cam.getWorldDirection(fwd);
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd)); fx.lens.cInf = s.cInf;
-  gradeFor(fx.grade, s.light);
+  gradeFor(fx.grade, light);
   return (<><primitive object={world.root} dispose={null} />{post}</>);
 };
 
