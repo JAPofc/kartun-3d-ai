@@ -24,5 +24,20 @@ Validasi: `python3 scripts/validate_styles.py` (juga dijalankan oleh `scripts/se
 
 ## Yang belum ada
 
-- Gambar contoh (still) untuk tiap gaya. Dibuat setelah preset kartun selesai.
+- Gambar contoh (still) untuk 18 gaya non-kartun. Enam gaya kartun sudah punya pratinjau (lihat bawah).
 - Video contoh 24 detik. Menunggu mesin render yang lebih kuat (lihat `FAILURES.md`).
+
+## Pratinjau gaya kartun (K1, frame 150, skala 0,5)
+
+Gambar ada di `template/snapshots/styles/`. Dibuat dengan `npx remotion still src/index.tsx LOOK-<id>`.
+
+| Gaya | Hasil yang terlihat | Catatan |
+|---|---|---|
+| kartun-siang | tampak sebagai siang cerah | acuan |
+| kartun-senja | lebih hangat, jingga | berhasil |
+| kartun-pastel | lebih pucat, kontras rendah | berhasil |
+| kartun-neon-malam | **belum terasa malam** | grading tidak bisa mengubah pencahayaan siang; perlu pencahayaan malam di engine |
+| kartun-retro-70 | mirip siang, sedikit lebih hangat | perbedaan kecil |
+| kartun-komik-cetak | mirip siang, lebih jenuh | garis tebal & halftone belum ada (ink/grain belum dipasang) |
+
+Perbaikan yang masih terbuka: pencahayaan malam, dan menghubungkan `garis` serta `tekstur` ke engine.

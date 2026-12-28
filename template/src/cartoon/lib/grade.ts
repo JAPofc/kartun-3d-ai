@@ -171,9 +171,29 @@ export const GRADES: Record<"day" | "golden", GradeParams> = { day: GRADE_DAY2, 
  *  presets overshot (day median Y' .59-.67 vs target .571, golden .58 vs .52); day 0.65 / golden 0.45 land at
  *  .54-.62 / ~.52. Re-fit the presets (grade.md 5.C) after the merge and raise these again. */
 export const GRADE_STRENGTH: Record<"day" | "golden", number> = { day: 1, golden: 1 };
-/** Apply the preset of a light to the effect (only touches uniforms when the light changes). */
+// ---- gaya kartun (katalog styles/catalog.json, mesin kartun-3d) ----
+// Preset warna per gaya. Dipilih per komposisi lewat setLook(); tanpa look, perilaku lama dipertahankan.
+// garis/tekstur di katalog belum dihubungkan (grain & ink belum dipasang di rantai efek).
+export const LOOKS: Record<string, GradeParams & { strength: number }> = {
+  "kartun-siang":       { ...GRADE_DAY2, strength: 1 },
+  "kartun-senja":       { ...GRADE_GOLDEN2, strength: 1 },
+  "kartun-pastel":      { ...GRADE_DAY2, ky: [0.05, 0.15, 0.31, 0.62, 0.84, 0.95, 1], sat: [0.72, 0.8, 0.85], vig: [0.05, 0.5], strength: 1 },
+  "kartun-neon-malam":  { ...GRADE_DAY2, ky: [0, 0.04, 0.12, 0.36, 0.66, 0.88, 1], sat: [1.5, 1.6, 1.3], tintS: [0.05, 0.04], tintM: [-0.03, 0.06], vig: [0.5, 0.25], strength: 1 },
+  "kartun-retro-70":    { ...GRADE_GOLDEN2, sat: [0.9, 1.1, 1.2], tintS: [0.03, -0.01], tintH: [0.03, 0.02], vig: [0.25, 0.4], strength: 1 },
+  "kartun-komik-cetak": { ...GRADE_DAY2, ky: [0, 0.0, 0.12, 0.42, 0.78, 0.95, 1], sat: [1.6, 1.7, 1.4], vig: [0.2, 0.35], strength: 1 },
+};
+let activeLook: string | null = null;
+/** Pilih gaya untuk komposisi yang sedang dirender. null = pakai pencahayaan cerita seperti biasa. */
+export function setLook(id: string | null) {
+  if (id !== null && !LOOKS[id]) throw new Error(`gaya tidak dikenal: ${id}`);
+  activeLook = id;
+}
+
+/** Apply the preset of a light to the effect (only touches uniforms when the light or look changes). */
 export function gradeFor(fx: GradeEffect, light: "day" | "golden") {
   const tag = fx as unknown as { _light?: string };
-  if (tag._light !== light) { fx.set(GRADES[light]); tag._light = light; }
-  fx.amount = GRADE_STRENGTH[light];
+  const look = activeLook ? LOOKS[activeLook] : null;
+  const key = look ? `look:${activeLook}` : light;
+  if (tag._light !== key) { fx.set(look ?? GRADES[light]); tag._light = key; }
+  fx.amount = look ? look.strength : GRADE_STRENGTH[light];
 }
