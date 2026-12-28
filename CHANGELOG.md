@@ -3,6 +3,13 @@
 Semua perubahan penting di repositori ini dicatat di sini.
 Format: [Keep a Changelog](https://keepachangelog.com/id/).
 
+## [Belum dirilis]
+
+### Tambah
+- `styles/catalog.json` — katalog 24 gaya (6 kartun siap render, 18 menunggu renderer baru) +
+  `scripts/validate_styles.py`. Gambar contoh dan video belum dibuat.
+- `LICENSE` — non-komersial dengan atribusi (JAPofc). `docs/QA.md`, `FAILURES.md`.
+
 ## [1.2.1] — 2026-12-28
 
 ### Perbaiki
