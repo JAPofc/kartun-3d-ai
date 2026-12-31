@@ -9,8 +9,8 @@ jobs:
     name: File platform sinkron dengan SKILL.md
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
       - name: Bangun ulang file platform
@@ -22,7 +22,7 @@ jobs:
     name: Instalasi semua platform
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Selftest
         run: bash scripts/selftest.sh
 
@@ -30,7 +30,7 @@ jobs:
     name: install.ps1 di Windows (PowerShell)
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Selftest PowerShell
         shell: pwsh
         run: pwsh -NoProfile -File scripts/selftest.ps1
@@ -39,8 +39,8 @@ jobs:
     name: Template — install, tipe, render still
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
       - name: npm ci
@@ -71,11 +71,11 @@ jobs:
     name: Snapshot visual K1–K3 vs baseline (deteksi regresi)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.x"
       - name: Pasang Pillow
@@ -95,7 +95,7 @@ jobs:
         run: python3 ../scripts/visual_diff.py out/snap snapshots/baseline
       - name: Simpan hasil render saat gagal
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: snapshot-hasil
           path: template/out/snap
