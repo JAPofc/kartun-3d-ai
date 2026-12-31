@@ -79,7 +79,7 @@ export const PaperScene: React.FC<{look: PaperLook}> = ({look}) => {
 
         {/* matahari */}
         <g filter={hasShadow ? 'url(#shadow)' : look === 'papan-tulis' ? 'url(#chalk)' : undefined}>
-          {s.line
+          {s.line && look !== 'garis-mendidih'
             ? <circle cx="800" cy="540" r="130" {...lineProps} />
             : <circle cx="800" cy="540" r="130" fill={s.accent} style={look === 'zine-riso' ? {mixBlendMode: 'multiply'} : undefined} />}
         </g>

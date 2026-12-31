@@ -9,8 +9,9 @@ Validasi: `python3 scripts/validate_styles.py` (juga dijalankan oleh `scripts/se
 berlisensi MIT (66 gaya sumber): palet
 diambil dari `pack.json` sumber, sedangkan `nama`, `id`, `kamera`, dan `ringkas` ditulis
 ulang dalam bahasa Indonesia mengikuti format katalog kartun. Tidak ada kode, `story.js`,
-atau gambar dari sumber yang disalin — cakupan penggabungan ini adalah katalog saja;
-renderer Remotion per gaya menyusul.
+atau gambar dari sumber yang disalin — palet, nama, dan deskripsi ditulis ulang. Renderer
+Remotion-nya kini ada di repo ini: 5 gaya kertas baru memakai `PaperScene` (`PAPER-<id>`),
+55 gaya lainnya memakai renderer demo galeri `STYLE-<id>` (adegan SVG 5 detik).
 
 **Dedup:** tidak semua style sumber jadi entri baru. 19 style sumber sudah terwakili
 oleh 24 gaya asli katalog kartun, jadi katalog tidak dobel-dobel. Totalnya tetap lengkap:
@@ -59,9 +60,73 @@ merek dagang juga diganti nama generik (mis. `balok-mainan`, `avatar-blok`).
   cerita penuh per gaya. Untuk video cerita dalam gaya galeri, pakai entri katalognya
   sebagai resep tampilan lalu bangun adegan ceritanya di gaya itu.
 
+## Galeri pratinjau (71 gaya)
+
+Hasil sweep render semua komposisi baru (frame 75, skala 0,5) plus K1–K3 (frame 150).
+Still mentah per gaya tersimpan di `template/out/sweep/` (tidak masuk git; dibangun ulang
+dengan langkah di kepala `scripts/make_gallery.py`, lalu `python3 scripts/make_gallery.py`).
+
+### `kartun` — K1 · K2 · K3
+
+![Galeri kartun](gallery/kartun.jpg)
+
+### `kertas-dan-cetak` — 10 gaya (`PAPER-<id>`)
+
+![Galeri kertas-dan-cetak](gallery/kertas-dan-cetak.jpg)
+
+### `3d-dan-sinematik` — 14 gaya
+
+![Galeri 3d-dan-sinematik](gallery/3d-dan-sinematik.jpg)
+
+### `grafik-dan-data` — 9 gaya
+
+![Galeri grafik-dan-data](gallery/grafik-dan-data.jpg)
+
+### `datar-dan-stiker` — 9 gaya
+
+![Galeri datar-dan-stiker](gallery/datar-dan-stiker.jpg)
+
+### `permainan-dan-retro` — 8 gaya
+
+![Galeri permainan-dan-retro](gallery/permainan-dan-retro.jpg)
+
+### `ui-dan-tipografi` — 10 gaya
+
+![Galeri ui-dan-tipografi](gallery/ui-dan-tipografi.jpg)
+
+### `piksel-dan-ascii` — 5 gaya
+
+![Galeri piksel-dan-ascii](gallery/piksel-dan-ascii.jpg)
+
+Catatan: still `STYLE-<id>` adalah frame tengah adegan demo 5 detik — teks yang sedang
+diketik (mis. `split-kode-live`) atau kata yang sedang masuk (`kutipan-kinetik`) bisa
+terlihat setengah jadi di frame ini; itu status animasinya, bukan bug.
+
+## Panduan memilih gaya
+
+| Kebutuhan konten | Pilihan gaya | Wujud renderer |
+|---|---|---|
+| Cerita karakter (narasi Seri Emu dsb.) | keluarga `kartun` (K1/K2/K3, preset `LOOK-<id>`) | cerita penuh (`kartun-3d`) |
+| Cerita kertas: sejarah, komik, editorial | `potongan-kertas`, `kolase-majalah`, `blueprint`, `papan-tulis`, `zine-riso`, `garis-mendidih`, `peta-relief-kertas`, `kolase-retro`, `seni-satu-garis`, `editorial-kolase` | cerita penuh (`PAPER-<id>`) |
+| Edukasi / sains ringan | `kartun-penjelas`, `probabilitas-fisika`, `kuliah-matematika`, `potongan-xray` | demo galeri (`STYLE-<id>`) |
+| Data, statistik, chart | `ungkap-statistik`, `peringkat-batang`, `garis-grafik`, `data-3d`, `versus` | demo galeri |
+| Sejarah: linimasa & rute | `linimasa`, `peta-rute`, `peta-relief-kertas` | demo galeri / penuh (kertas) |
+| Kutipan & teks kinetik | `teks-kinetik-hitam`, `kutipan-kinetik`, `caption-ragam` | demo galeri |
+| Game, piksel, retro | `piksel-16bit`, `shorts-game-voxel`, `diorama-piksel`, `crt-matrix-hijau`, `synthwave-vhs`, `ps2-y2k`, `low-poly-ps1` | demo galeri |
+| Produk, logo, objek | `produk-putar`, `ungkap-logo`, `objek-utama` | demo galeri |
+| Coding & peluncuran UI | `split-kode-live`, `peluncuran-ui`, `hud-siber` | demo galeri |
+| Musik & audio | `visual-audio` | demo galeri |
+| Animasi abstrak / transisi | `gerak-cair`, `bentuk-berubah`, `partikel-bercahaya`, `potongan-glitch`, `bauhaus-ritmik` | demo galeri |
+
+"Demo galeri" = adegan 5 detik untuk menilai tampilan gayanya. Untuk cerita penuh dalam
+gaya galeri, bangun adegannya sendiri mengikuti entri katalognya (lihat `SKILL.md`).
+
+Kandidat untuk diangkat jadi renderer cerita penuh berikutnya (dari tampilan galerinya):
+`kartun-penjelas` (edu), `linimasa`/`peta-rute` (sejarah), dan `synthwave-vhs` (retro).
+
 ## Yang belum ada
 
-- Gambar contoh (still) untuk 55 gaya galeri dan 5 gaya kertas baru belum disimpan di `template/snapshots/styles/` — komposisinya sudah bisa dirender (`STYLE-<id>` / `PAPER-<id>`), tinggal dijalankan. Enam gaya kartun dan lima gaya kertas lama sudah punya pratinjau (lihat bawah).
+- Gambar contoh: lembar galeri 71 gaya sudah disimpan di `styles/gallery/` (lihat bagian Galeri di atas); still mentahnya di `template/out/sweep/` tidak masuk git dan bisa dibangun ulang dengan `scripts/make_gallery.py`.
 - Video contoh 24 detik. Menunggu mesin render yang lebih kuat (lihat `FAILURES.md`).
 
 ## Pemetaan style sumber → katalog ini (66 style)
@@ -164,4 +229,4 @@ Gambar ada di `template/snapshots/styles/paper-<id>.png`. Satu adegan SVG yang s
 
 Belum ada: video kertas, uji di perangkat lain (font serif dan mono bergantung pada sistem).
 
-Lima gaya kertas baru (`garis-mendidih`, `peta-relief-kertas`, `kolase-retro`, `seni-satu-garis`, `editorial-kolase`) memakai renderer `PaperScene` yang sama (`PAPER-<id>`); still-nya belum disimpan.
+Lima gaya kertas baru (`garis-mendidih`, `peta-relief-kertas`, `kolase-retro`, `seni-satu-garis`, `editorial-kolase`) memakai renderer `PaperScene` yang sama (`PAPER-<id>`); still kesepuluh gaya kertas ada di lembar galeri `kertas-dan-cetak` di atas.

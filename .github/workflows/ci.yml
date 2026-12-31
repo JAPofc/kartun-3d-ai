@@ -52,6 +52,13 @@ jobs:
       - name: Smoke render still K1
         working-directory: template
         run: npx remotion still src/index.tsx K1 out/ci-still.png --frame=150 --concurrency=2
+      - name: Smoke render galeri per keluarga
+        working-directory: template
+        run: |
+          for ID in synthwave-vhs versus kutipan-kinetik manusia-tongkat crt-matrix-hijau ascii-kode; do
+            npx remotion still src/index.tsx "STYLE-$ID" "out/ci-style-$ID.png" --frame=75 --scale=0.5 --concurrency=1
+          done
+          npx remotion still src/index.tsx PAPER-garis-mendidih out/ci-paper.png --frame=75 --scale=0.5 --concurrency=1
       - name: Selftest kerangka cerita
         working-directory: template
         run: |

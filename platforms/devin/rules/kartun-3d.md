@@ -46,7 +46,8 @@ dedup lengkapnya di `styles/README.md`). Ingat: renderer galeri itu *preview dem
 tampilan gayanya, bukan renderer cerita penuh per gaya — kalau user minta video cerita
 penuh dalam gaya galeri, pakai entri katalognya sebagai resep tampilan lalu bangun
 adegan ceritanya di gaya itu, jangan klaim `STYLE-<id>` adalah video cerita utuh.
-Detail kolom dan status tiap gaya: `styles/README.md`.
+Detail kolom dan status tiap gaya, galeri gambar 71 gaya (`styles/gallery/`),
+dan tabel panduan memilih gaya ada di `styles/README.md`.
 
 ## Alur kerja
 

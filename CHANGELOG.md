@@ -26,6 +26,21 @@ Format: [Keep a Changelog](https://keepachangelog.com/id/).
 - Pencahayaan malam untuk `kartun-neon-malam` (preset `night` di engine, langit malam lewat `scene.background`).
 - `tekstur` dan `garis` dari katalog masuk ke engine (grain dan lebar garis).
 - Renderer kertas-dan-cetak: `PAPER-potongan-kertas`, `PAPER-kolase-majalah`, `PAPER-blueprint`, `PAPER-papan-tulis`, `PAPER-zine-riso`.
+- Galeri pratinjau 71 gaya di `styles/gallery/` (lembar per keluarga dari sweep render
+  `STYLE-<id>`/`PAPER-<id>`/K1–K3) + panduan memilih gaya di `styles/README.md`; dibangun
+  ulang dengan `scripts/make_gallery.py`.
+- Smoke render CI per keluarga di job template (satu `STYLE-<id>` wakil tiap keluarga
+  galeri + satu `PAPER-<id>`).
+
+### Perbaiki
+- Hasil audit visual sweep 60 komposisi baru: poligon kanan `versus` tidak ter-render
+  (satu titik kurang interpolasi), layar `crt-matrix-hijau` kosong (arrow function tanpa
+  `return`), label `potongan-xray` luber keluar frame, `probabilitas-fisika` digambar
+  ulang sebagai lintasan balistik yang mendarat menyebar, caption `kota-low-poly`/
+  `low-poly-ps1` tertutup gedung (batas bawah bangunan kini selalu di atas caption),
+  blob `gerak-cair` kini kurva halus, matahari `garis-mendidih` terisi warna, dan
+  override tinta kontras-aman untuk `manusia-tongkat`, `shorts-game-voxel`,
+  `diorama-piksel`, `avatar-blok`, `kutipan-kinetik`.
 
 ## [1.2.1] — 2026-12-28
 

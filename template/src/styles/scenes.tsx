@@ -109,7 +109,7 @@ const SCENES: Record<string, React.FC<P>> = {
   },
   lowpoly: ({s, c}) => {
     const rnd = seeded(s.id);
-    const tris = Array.from({length: 14}, (_, i) => ({x: 60 + i * 72 + rnd() * 24, y: 1050 + rnd() * 320, w: 120 + rnd() * 160, h: 160 + rnd() * 280, o: rnd()}));
+    const tris = Array.from({length: 14}, (_, i) => ({x: 60 + i * 72 + rnd() * 24, y: 700 + rnd() * 290, w: 120 + rnd() * 160, h: 180 + rnd() * 260, o: rnd()}));
     return (
       <g>
         <circle cx={830} cy={420} r={80} fill={s.accent} opacity={0.85} />
@@ -117,8 +117,10 @@ const SCENES: Record<string, React.FC<P>> = {
           <g>
             {tris.map((b, i) => (
               <g key={i}>
-                <polygon points={`${b.x},${b.y + b.h} ${b.x + b.w * 0.45},${b.y} ${b.x + b.w},${b.y + b.h}`} fill={i % 2 ? s.ink : s.accent} opacity={0.92} />
-                <polygon points={`${b.x + b.w * 0.45},${b.y} ${b.x + b.w},${b.y + b.h} ${b.x + b.w * 0.7},${b.y + b.h}`} fill={s.accent2} opacity={0.5} />
+                <rect x={b.x} y={b.y + 60} width={b.w * 0.78} height={b.h - 60} fill={i % 2 ? s.ink : s.accent} opacity={0.95} />
+                <polygon points={`${b.x},${b.y + 60} ${b.x + b.w * 0.39},${b.y} ${b.x + b.w * 0.78},${b.y + 60}`} fill={s.accent2} opacity={0.85} />
+                <polygon points={`${b.x + b.w * 0.58},${b.y + 60} ${b.x + b.w * 0.78},${b.y + 30} ${b.x + b.w * 0.78},${b.y + b.h}`} fill={s.bg} opacity={0.35} />
+                {Array.from({length: Math.min(5, Math.max(1, Math.floor((b.h - 130) / 70))) * 2}, (_, j) => <rect key={j} x={b.x + 16 + (j % 2) * 44} y={b.y + 110 + Math.floor(j / 2) * 70} width={20} height={26} fill={s.bg} opacity={0.8} />)}
               </g>
             ))}
             <rect x={0} y={500} width={1080} height={920} fill={s.bg} opacity={0.12} />
@@ -128,7 +130,7 @@ const SCENES: Record<string, React.FC<P>> = {
             {tris.map((b, i) => (
               <polygon key={i} points={`${b.x},${b.y + b.h} ${b.x + b.w / 2},${b.y} ${b.x + b.w},${b.y + b.h}`} fill={i % 3 === 0 ? s.accent : s.ink} opacity={0.55 + b.o * 0.4} />
             ))}
-            <g transform={`translate(540 ${950 + c.bob}) rotate(${Math.sin(c.f * 0.05) * 7})`}>
+            <g transform={`translate(540 ${950 + c.bob}) rotate(${Math.sin(c.f * 0.05) * 7}) scale(1.18)`}>
               <polygon points="0,-260 95,-60 60,190 -60,190 -95,-60" fill={s.accent} stroke={s.ink} strokeWidth={sw(s)} />
               <polygon points="0,-260 95,-60 0,20" fill={s.bg} opacity={0.75} />
               <polygon points="-60,190 60,190 0,240" fill={s.ink} />
@@ -229,10 +231,10 @@ const SCENES: Record<string, React.FC<P>> = {
         <circle cx={540} cy={700} r={150} fill={s.accent2} opacity={0.2} />
         {towers.map((b, i) => (
           <g key={i}>
-            <rect x={b.x} y={1450 - b.h} width={b.w} height={b.h} fill={s.ink} opacity={0.92} />
+            <rect x={b.x} y={1450 - b.h} width={b.w} height={b.h} fill={s.accent} opacity={0.95} />
             {Array.from({length: 16}, (_, j) => {
               const rr = seeded(s.id + i + ':' + j);
-              return rr() > 0.45 ? <rect key={j} x={b.x + 12 + (j % 3) * 26} y={1450 - b.h + 24 + Math.floor(j / 3) * 52} width={15} height={20} fill={j % 4 ? s.accent : s.accent2} opacity={0.95} /> : null;
+              return rr() > 0.45 ? <rect key={j} x={b.x + 12 + (j % 3) * 26} y={1450 - b.h + 24 + Math.floor(j / 3) * 52} width={15} height={20} fill={s.ink} opacity={0.95} /> : null;
             })}
           </g>
         ))}
@@ -255,8 +257,8 @@ const SCENES: Record<string, React.FC<P>> = {
         <path d="M-120 180 L-210 260 L-120 330 Z" fill={s.ink} /><path d="M120 180 L210 260 L120 330 Z" fill={s.ink} />
       </g>
       <g fontFamily="monospace" fontSize={31} fill={s.ink}>
-        <line x1={560} y1={760} x2={790} y2={690} stroke={s.ink} strokeWidth={4} /><text x={805} y={680}>tangki bahan bakar</text>
-        <line x1={500} y1={1020} x2={790} y2={1080} stroke={s.ink} strokeWidth={4} /><text x={805} y={1090}>mesin</text>
+        <line x1={560} y1={760} x2={690} y2={700} stroke={s.ink} strokeWidth={4} /><text x={705} y={695}>tangki</text>
+        <line x1={520} y1={1050} x2={690} y2={1100} stroke={s.ink} strokeWidth={4} /><text x={705} y={1110}>mesin</text>
         <line x1={430} y1={1240} x2={200} y2={1330} stroke={s.ink} strokeWidth={4} /><text x={60} y={1390}>oksigen</text>
       </g>
       <text x={540} y={1520} textAnchor="middle" fontSize={34} fill={s.ink} fontFamily="monospace">bodi dibelah · isi bercahaya</text>
@@ -437,17 +439,29 @@ const SCENES: Record<string, React.FC<P>> = {
   ),
   fan: ({s, c}) => {
     const rnd = seeded(s.id);
-    const lines = Array.from({length: 34}, () => ({ex: 240 + rnd() * 620, ey: 560 + rnd() * 640, mx: 380 + rnd() * 320, my: 760 + rnd() * 300, o: 0.25 + rnd() * 0.6}));
+    const O = {x: 540, y: 1310};
+    const lines = Array.from({length: 30}, () => {
+      const lx = 540 + ((rnd() + rnd() + rnd()) - 1.5) * 310;
+      const peak = 1010 - rnd() * 330;
+      return {lx, cy: peak * 2 - O.y, cx: (O.x + lx) / 2 + (rnd() - 0.5) * 60, o: 0.3 + rnd() * 0.5, d: rnd() * 0.3};
+    });
     return (
       <g>
-        {lines.map((l, i) => (
-          <path key={i} d={`M430 1260 Q${l.mx} ${l.my} ${l.ex} ${l.ey}`} fill="none" stroke={i % 5 ? s.accent : s.accent2} strokeWidth={4} opacity={l.o} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - clamp01(c.t * 1.3 - i * 0.012)} />
-        ))}
-        <path d="M180 1280 Q360 1060 540 1260 Q720 1060 900 1280" fill="none" stroke={s.accent} strokeWidth={10} strokeLinecap="round" />
-        <circle cx={430} cy={1260} r={20} fill={s.bg} stroke={s.accent} strokeWidth={7} />
-        <rect x={640} y={1340} width={330} height={86} rx={18} fill={s.bg} stroke={s.ink} strokeWidth={5} />
-        <text x={805} y={1398} textAnchor="middle" fontSize={42} fontWeight={700} fill={s.ink} fontFamily="monospace">peluangnya?</text>
-        <text x={540} y={1520} textAnchor="middle" fontSize={34} fill={s.ink} fontFamily="monospace">ribuan jalur · menumpuk jadi distribusi</text>
+        {lines.map((l, i) => {
+          const pr = clamp01(c.t * 3 - i * 0.02 - l.d * 0.3);
+          return (
+            <g key={i}>
+              <path d={`M${O.x} ${O.y} Q${l.cx} ${l.cy} ${l.lx} ${O.y}`} fill="none" stroke={i % 5 ? s.accent : s.accent2} strokeWidth={5} opacity={l.o} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - pr} strokeLinecap="round" />
+              <circle cx={l.lx} cy={O.y} r={9 * pr} fill={s.accent2} opacity={0.9} />
+            </g>
+          );
+        })}
+        <path d="M180 1310 Q540 950 900 1310 Z" fill={s.accent} fillOpacity={0.16} stroke={s.accent} strokeWidth={8} strokeLinejoin="round" />
+        <line x1={120} y1={1310} x2={960} y2={1310} stroke={s.ink} strokeWidth={4} opacity={0.55} />
+        <circle cx={O.x} cy={O.y} r={17} fill={s.accent2} stroke={s.bg} strokeWidth={5} />
+        <rect x={640} y={1392} width={330} height={86} rx={18} fill={s.bg} stroke={s.ink} strokeWidth={5} />
+        <text x={805} y={1450} textAnchor="middle" fontSize={42} fontWeight={700} fill={s.ink} fontFamily="monospace">peluangnya?</text>
+        <text x={540} y={1552} textAnchor="middle" fontSize={34} fill={s.ink} fontFamily="monospace">ribuan jalur · menumpuk jadi distribusi</text>
       </g>
     );
   },
@@ -471,7 +485,7 @@ const SCENES: Record<string, React.FC<P>> = {
     return (
       <g>
         <polygon points={`${-560 * (1 - a)},300 ${540},300 ${540 - 560 * (1 - a)},1600 ${-560 * (1 - a)},1600`} fill={s.accent} transform="translate(0 0)" opacity={0.95} />
-        <polygon points={`${1080 + 560 * (1 - b)},300 540,300 540 + 560 * (1 - b),1600 ${1080 + 560 * (1 - b)},1600`} fill={s.ink} opacity={0.95} />
+        <polygon points={`${1080 + 560 * (1 - b)},300 540,300 ${540 + 560 * (1 - b)},1600 ${1080 + 560 * (1 - b)},1600`} fill={s.ink} opacity={0.95} />
         <text x={270} y={1000} textAnchor="middle" fontSize={130} fontWeight={800} fill={s.bg} fontFamily="sans-serif">A</text>
         <text x={810} y={1000} textAnchor="middle" fontSize={130} fontWeight={800} fill={s.bg} fontFamily="sans-serif">B</text>
         <circle cx={540} cy={950} r={118} fill={s.bg} stroke={s.ink} strokeWidth={8} />
@@ -554,9 +568,9 @@ const SCENES: Record<string, React.FC<P>> = {
     return (
       <g>
         {[0, 1, 2, 3].map((i) => (
-          <ellipse key={i} cx={280 + i * 55} cy={980 - i * 46} rx={rx - i * 22} ry={ry - i * 18} fill="none" stroke={s.accent} strokeWidth={6} opacity={0.25 + i * 0.18} transform={`rotate(${-18 + i * 9} ${280 + i * 55} ${980 - i * 46})`} />
+          <ellipse key={i} cx={280 + i * 55} cy={980 - i * 46} rx={rx - i * 22} ry={ry - i * 18} fill="none" stroke={s.accent} strokeWidth={6} opacity={0.45 + i * 0.15} transform={`rotate(${-18 + i * 9} ${280 + i * 55} ${980 - i * 46})`} />
         ))}
-        <ellipse cx={560} cy={930 + c.bob * 0.5} rx={rx} ry={ry} fill={s.accent} stroke={s.ink} strokeWidth={sw(s) + 4} transform={`rotate(${-10 + Math.sin(c.f * 0.08) * 9} 560 930)`} />
+        <ellipse cx={560} cy={930 + c.bob * 0.5} rx={rx} ry={ry} fill={s.ink} stroke={s.accent} strokeWidth={10} transform={`rotate(${-10 + Math.sin(c.f * 0.08) * 9} 560 930)`} />
         <circle cx={560} cy={930 + c.bob * 0.5} r={34} fill={s.bg} />
         <text x={540} y={1370} textAnchor="middle" fontSize={44} fontWeight={700} fill={s.ink} fontFamily="sans-serif">ide → jadi</text>
         <text x={540} y={1520} textAnchor="middle" fontSize={34} fill={s.ink} fontFamily="monospace">jejak keadaan di antaranya</text>
@@ -590,7 +604,7 @@ const SCENES: Record<string, React.FC<P>> = {
     return (
       <g>
         <circle cx={820} cy={500} r={85} fill={s.accent} stroke={s.ink} strokeWidth={sw(s) + 3} />
-        <path d="M0 1120 L540 900 L1080 1120 L1080 1520 L0 1520 Z" fill={s.accent2} opacity={0.6} />
+        <path d="M0 1120 L540 900 L1080 1120 L1080 1520 L0 1520 Z" fill={s.accent} opacity={0.45} />
         {[0, 1, 2, 3, 4].map((i) => <line key={i} x1={540} y1={900} x2={i * 270} y2={1520} stroke={s.ink} strokeWidth={5} opacity={0.5} />)}
         {[0, 1, 2].map((i) => <line key={i} x1={0} y1={1030 + i * 150} x2={1080} y2={1030 + i * 150} stroke={s.ink} strokeWidth={4} opacity={0.3} />)}
         <ellipse cx={500} cy={1410} rx={170} ry={28} fill={s.ink} opacity={0.25} />
@@ -653,13 +667,13 @@ const SCENES: Record<string, React.FC<P>> = {
     return (
       <g>
         {cols.map((col, i) => (
-          <text key={i} x={col.x} y={300 + ((c.f * col.sp * 6 + i * 190) % 1250)} fontSize={34} fill={s.accent} opacity={0.32} fontFamily="monospace">{col.chars}</text>
+          <text key={i} x={col.x} y={300 + ((c.f * col.sp * 6 + i * 190) % 1250)} fontSize={34} fill={s.accent} opacity={0.5} fontFamily="monospace">{col.chars}</text>
         ))}
         <rect x={150} y={520} width={780} height={820} rx={90} fill={s.bg} stroke={s.accent} strokeWidth={10} />
         <rect x={220} y={590} width={640} height={680} rx={60} fill="none" stroke={s.accent2} strokeWidth={5} opacity={0.8} />
         {Array.from({length: 12}, (_, r) => (
           <text key={r} x={300} y={690 + r * 52} fontSize={38} fill={s.ink} fontFamily="monospace">
-            {Array.from({length: 16}, (_, i2) => {(Math.sin(r * 3.1 + i2 * 1.7) > 0.1 ? '#' : '.')}).join('')}
+            {Array.from({length: 16}, (_, i2) => (Math.sin(r * 3.1 + i2 * 1.7) > 0.1 ? '#' : '.')).join('')}
           </text>
         ))}
         <circle cx={540} cy={1430} r={26} fill="none" stroke={s.accent} strokeWidth={7} />
@@ -671,7 +685,7 @@ const SCENES: Record<string, React.FC<P>> = {
     <g>
       {Array.from({length: 5}, (_, ry) => Array.from({length: 4}, (_, rx) => {
         const h = 1 + ((rx * 2 + ry * 3) % 3);
-        return <Cube key={`${rx}-${ry}`} x={300 + rx * 165} y={560 + ry * 150 - h * 22} sz={72} a={rx % 2 ? s.accent : s.accent2} b={s.ink} cc={s.bg} line={s.bg} />;
+        return <Cube key={`${rx}-${ry}`} x={270 + rx * 162} y={620 + ry * 168 - h * 22} sz={102} a={rx % 2 ? s.accent : s.accent2} b={s.ink} cc={s.bg} line={s.ink} />;
       }))}
       <rect x={90} y={380} width={430} height={86} rx={18} fill={s.bg} stroke={s.ink} strokeWidth={6} />
       <rect x={116} y={410} width={260} height={26} rx={13} fill={s.accent} />
@@ -703,8 +717,9 @@ const SCENES: Record<string, React.FC<P>> = {
           <stop offset="0" stopColor="#ffffff" /><stop offset="0.35" stopColor={s.accent2} /><stop offset="0.55" stopColor="#111111" /><stop offset="0.75" stopColor={s.accent} /><stop offset="1" stopColor="#dfe6ee" />
         </linearGradient>
       </defs>
-      <path d="M540 1080 L60 1520 M540 1080 L1020 1520 M540 1080 L300 1520 M540 1080 L780 1520" stroke={s.accent2} strokeWidth={6} opacity={0.8} />
-      {Array.from({length: 5}, (_, i) => <line key={i} x1={60} y1={1160 + ((i * 90 + (c.f * 2) % 90))} x2={1020} y2={1160 + ((i * 90 + (c.f * 2) % 90))} stroke={s.accent2} strokeWidth={5} opacity={0.7} />)}
+      <path d="M300 1240 L60 1540 M430 1240 L340 1540 M650 1240 L740 1540 M780 1240 L1020 1540 M540 1240 L540 1540" stroke={s.accent2} strokeWidth={6} opacity={0.8} />
+      <line x1={60} y1={1240} x2={1020} y2={1240} stroke={s.accent2} strokeWidth={6} opacity={0.8} />
+      {Array.from({length: 5}, (_, i) => <line key={i} x1={60} y1={1292 + ((i * 52 + (c.f * 2) % 52))} x2={1020} y2={1292 + ((i * 52 + (c.f * 2) % 52))} stroke={s.accent2} strokeWidth={5} opacity={0.7} />)}
       <path d="M240 980 C240 700 400 560 560 560 C760 560 850 720 830 900 C815 1060 680 1130 530 1110 C360 1090 240 1060 240 980 Z" fill="url(#chromeG)" stroke={s.ink} strokeWidth={6} />
       <path d={`M180 ${520 + c.bob} l14 40 40 14 -40 14 -14 40 -14 -40 -40 -14 40 -14 Z`} fill={s.accent} />
       <path d={`M880 ${700 - c.bob} l12 34 34 12 -34 12 -12 34 -12 -34 -34 -12 34 -12 Z`} fill="#ffffff" />
@@ -722,10 +737,10 @@ const SCENES: Record<string, React.FC<P>> = {
       {Array.from({length: 18}, (_, i) => <rect key={i} x={70 + (i % 3) * 330} y={420 + Math.floor(i / 3) * 180} width={280} height={140} rx={28} fill={i % 5 ? s.ink : s.accent} opacity={0.16} />)}
       <ellipse cx={540} cy={1400} rx={330} ry={48} fill={s.ink} opacity={0.2} />
       <g transform={`translate(540 ${980 + c.bob * 0.6})`}>
-        <rect x={-215} y={90} width={430} height={330} rx={90} fill={s.accent2} stroke={s.ink} strokeWidth={sw(s) + 4} />
+        <rect x={-215} y={55} width={430} height={330} rx={90} fill={s.accent2} stroke={s.ink} strokeWidth={sw(s) + 4} />
         <rect x={-300} y={120} width={105} height={250} rx={52} fill={s.accent2} stroke={s.ink} strokeWidth={sw(s) + 3} transform={`rotate(${10 + Math.sin(c.f * 0.14) * 8} -250 140)`} />
         <rect x={195} y={120} width={105} height={250} rx={52} fill={s.accent2} stroke={s.ink} strokeWidth={sw(s) + 3} transform={`rotate(${-10 - Math.sin(c.f * 0.14) * 8} 250 140)`} />
-        <rect x={-190} y={-330} width={380} height={380} rx={110} fill={s.bg} stroke={s.ink} strokeWidth={sw(s) + 4} />
+        <rect x={-190} y={-330} width={380} height={380} rx={110} fill={s.accent} stroke={s.ink} strokeWidth={sw(s) + 4} />
         <circle cx={-70} cy={-130} r={26} fill={s.ink} /><circle cx={70} cy={-130} r={26} fill={s.ink} />
         <path d="M-60 -30 Q0 26 62 -30" fill="none" stroke={s.ink} strokeWidth={13} strokeLinecap="round" />
         <rect x={-150} y={95} width={300} height={26} rx={13} fill={s.accent} opacity={0.85} />
@@ -758,7 +773,7 @@ const SCENES: Record<string, React.FC<P>> = {
       <g>
         {words.map((w, i) => {
           const on = clamp01(c.t * 2.1 - i * 0.28);
-          const y = 700 + i * 210;
+          const y = quote ? 620 + i * 172 : 700 + i * 210;
           return (
             <g key={i} opacity={on} transform={`translate(${(1 - on) * (i % 2 ? 260 : -260)} 0)`}>
               <text x={540} y={y} textAnchor="middle" fontSize={quote ? 118 : 148} fontWeight={900} fill={i === 1 ? s.accent : s.ink} fontFamily="sans-serif" letterSpacing={2}>{w}</text>
@@ -766,7 +781,7 @@ const SCENES: Record<string, React.FC<P>> = {
           );
         })}
         {quote && (
-          <g transform="translate(180 1340)">
+          <g transform="translate(180 1420)">
             <rect width={720} height={92} fill={s.accent} />
             <text x={36} y={62} fontSize={42} fontWeight={700} fill={s.bg} fontFamily="sans-serif">— Nama, Peran</text>
           </g>
@@ -863,14 +878,14 @@ const SCENES: Record<string, React.FC<P>> = {
       <g filter="url(#softP)" opacity={0.55}>
         {Array.from({length: 70}, (_, i) => {
           const a = i * 0.42 + c.f * 0.008;
-          const r = 26 + i * 6.2;
+          const r = 18 + i * 1.95;
           return <circle key={i} cx={540 + Math.cos(a) * r} cy={960 + Math.sin(a) * r * 0.82} r={13} fill={i % 3 ? s.accent : s.accent2} />;
         })}
       </g>
       <defs><filter id="softP" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9" /></filter></defs>
       {Array.from({length: 190}, (_, i) => {
         const a = i * 0.42 + c.f * 0.008;
-        const r = 26 + i * 6.2;
+        const r = 18 + i * 1.95;
         return <circle key={i} cx={540 + Math.cos(a) * r} cy={960 + Math.sin(a) * r * 0.82} r={4 + (i % 5)} fill={i % 3 ? s.ink : s.accent2} opacity={0.95} />;
       })}
       <circle cx={540} cy={960} r={22} fill={s.bg} stroke={s.accent} strokeWidth={7} />
@@ -879,12 +894,15 @@ const SCENES: Record<string, React.FC<P>> = {
   ),
   liquid: ({s, c}) => {
     const blob = (cx: number, cy: number, r: number, ph: number) => {
-      const pts = Array.from({length: 10}, (_, i) => {
-        const a = (i / 10) * Math.PI * 2;
+      const P = Array.from({length: 18}, (_, i) => {
+        const a = (i / 18) * Math.PI * 2;
         const rr = r * (1 + Math.sin(c.f * 0.07 + ph + i * 1.3) * 0.16);
-        return `${(cx + Math.cos(a) * rr).toFixed(1)},${(cy + Math.sin(a) * rr).toFixed(1)}`;
+        return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr] as const;
       });
-      return `M${pts.join(' L')} Z`;
+      const mid = (a: readonly number[], b: readonly number[]) => `${((a[0] + b[0]) / 2).toFixed(1)},${((a[1] + b[1]) / 2).toFixed(1)}`;
+      let d = `M${mid(P[17], P[0])}`;
+      for (let i = 0; i < 18; i++) d += ` Q${P[i][0].toFixed(1)},${P[i][1].toFixed(1)} ${mid(P[i], P[(i + 1) % 18])}`;
+      return d + ' Z';
     };
     return (
       <g>
@@ -897,7 +915,7 @@ const SCENES: Record<string, React.FC<P>> = {
         <path d={blob(770, 1130, 170, 2.2)} fill="url(#liqG)" opacity={0.8} />
         <path d={blob(720, 620, 105, 4.1)} fill={s.accent2} opacity={0.75} />
         <path d={`M60 ${1330 + Math.sin(c.f * 0.06) * 16} Q330 ${1220 + Math.cos(c.f * 0.05) * 20} 600 1320 T1040 1300`} fill="none" stroke={s.accent} strokeWidth={18} strokeLinecap="round" opacity={0.85} />
-        <ellipse cx={380} cy={800} rx={110} ry={42} fill="#ffffff" opacity={0.35} transform="rotate(-24 380 800)" />
+        <ellipse cx={380} cy={800} rx={84} ry={30} fill="#ffffff" opacity={0.16} transform="rotate(-24 380 800)" />
         <text x={540} y={1540} textAnchor="middle" fontSize={34} fill={s.ink} fontFamily="monospace">blob iridescent · gradien lambat</text>
       </g>
     );
@@ -921,6 +939,9 @@ const SCENES: Record<string, React.FC<P>> = {
   dashboard: ({s, c}) => (
     <g>
       <ellipse cx={540} cy={1370} rx={400} ry={44} fill={s.ink} opacity={0.15} />
+      <circle cx={190} cy={680} r={170} fill={s.accent2} opacity={0.16} />
+      <circle cx={910} cy={1180} r={210} fill={s.accent} opacity={0.13} />
+      <circle cx={880} cy={560} r={90} fill={s.accent2} opacity={0.12} />
       <g transform={`translate(540 ${960 + c.bob * 0.5}) rotate(${Math.sin(c.f * 0.05) * 2.5})`}>
         <rect x={-390} y={-320} width={780} height={640} rx={36} fill="#ffffff" stroke={s.accent2} strokeWidth={7} />
         <rect x={-390} y={-320} width={780} height={96} rx={36} fill={s.accent} />
@@ -974,14 +995,14 @@ const SCENES: Record<string, React.FC<P>> = {
     );
   },
   ascii: ({s, c}) => {
-    const chars = ' .:-=+*#@';
+    const chars = ' .:-=+*#%@';
     const rows = Array.from({length: 34}, (_, ry) => {
       let line = '';
       for (let rx = 0; rx < 46; rx++) {
         const dx = (rx - 23) / 13;
         const dy = (ry - 15) / 13;
         const d = Math.sqrt(dx * dx + dy * dy);
-        const body = d < 0.72 ? 0.85 : d < 1.0 ? 0.4 : 0.06;
+        const body = d < 0.72 ? 0.95 : d < 1.05 ? 0.5 : 0.1;
         const wave = 0.12 * Math.sin(rx * 0.7 + c.f * 0.12);
         const v = Math.max(0.03, Math.min(1, body + wave));
         line += chars.charAt(Math.floor(v * (chars.length - 1)));
@@ -990,7 +1011,7 @@ const SCENES: Record<string, React.FC<P>> = {
     });
     return (
       <g fontFamily="monospace">
-        {rows.map((line, i) => <text key={i} x={92} y={470 + i * 34} fontSize={30} fill={i % 5 ? s.accent : s.ink}>{line}</text>)}
+        {rows.map((line, i) => <text key={i} x={80} y={440 + i * 36} fontSize={33} fill={i % 5 ? s.accent : s.ink}>{line}</text>)}
         <text x={540} y={1680} textAnchor="middle" fontSize={32} fill={s.ink}>gambar dari terang karakter</text>
       </g>
     );
@@ -1002,11 +1023,11 @@ const SCENES: Record<string, React.FC<P>> = {
         <rect x={70} y={350} width={940} height={560} rx={28} fill={s.accent} opacity={0.9} />
         <g transform={`translate(540 ${650 + c.bob * 0.7}) scale(0.9)`}><Rocket x={0} y={0} s={{...s, ink: s.bg, bg: s.accent}} flame={0.9} /></g>
         <text x={120} y={460} fontSize={36} fontWeight={700} fill={s.bg} fontFamily="monospace">HASIL</text>
-        <rect x={70} y={960} width={940} height={470} rx={28} fill={s.ink} />
+        <rect x={70} y={960} width={940} height={470} rx={28} fill="#12141f" stroke={s.accent2} strokeWidth={4} />
         <circle cx={125} cy={1015} r={14} fill={s.accent} /><circle cx={172} cy={1015} r={14} fill={s.accent2} /><circle cx={219} cy={1015} r={14} fill={s.bg} opacity={0.7} />
         {code.map((ln, i) => {
           const chars = Math.floor(clamp01(c.t * 1.5 - i * 0.3) * ln.length);
-          return <text key={i} x={125} y={1100 + i * 72} fontSize={38} fill={i === 3 ? s.accent2 : s.bg} fontFamily="monospace">{ln.slice(0, chars)}{i === code.length - 1 && c.t > 0.92 ? '▌' : ''}</text>;
+          return <text key={i} x={125} y={1100 + i * 72} fontSize={38} fill={i === 3 ? s.accent : s.accent2} fontFamily="monospace">{ln.slice(0, chars)}{i === code.length - 1 && c.t > 0.92 ? '▌' : ''}</text>;
         })}
         <g transform={`translate(905 ${1310 + c.bob * 0.5})`}>
           <circle r={52} fill={s.accent} stroke={s.bg} strokeWidth={6} />
@@ -1018,14 +1039,14 @@ const SCENES: Record<string, React.FC<P>> = {
   },
   dotgrid: ({s, c}) => (
     <g transform={`translate(0 ${c.bob * 0.2})`}>
-      {Array.from({length: 11}, (_, ry) => Array.from({length: 19}, (_, rx) => {
+      {Array.from({length: 15}, (_, ry) => Array.from({length: 19}, (_, rx) => {
         const dx = (rx - 9) / 6.5;
-        const dy = (ry - 5) / 4.2;
+        const dy = (ry - 7) / 5.6;
         const d = Math.sqrt(dx * dx + dy * dy);
         const body = d < 0.62 ? 1 : d < 0.95 ? 0.45 : 0.12;
         const pulse = 0.12 * Math.sin(c.f * 0.12 + rx * 0.6 + ry * 0.4);
         const r = 3 + body * 15 + pulse * 4;
-        return <circle key={`${rx}-${ry}`} cx={120 + rx * 47} cy={520 + ry * 82} r={Math.max(2.5, r)} fill={d < 0.62 ? s.accent : d < 0.95 ? s.ink : s.accent2} opacity={0.35 + body * 0.6} />;
+        return <circle key={`${rx}-${ry}`} cx={120 + rx * 47} cy={470 + ry * 66} r={Math.max(2.5, r)} fill={d < 0.62 ? s.accent : d < 0.95 ? s.ink : s.accent2} opacity={0.35 + body * 0.6} />;
       }))}
       <text x={540} y={1500} textAnchor="middle" fontSize={34} fill={s.ink} fontFamily="monospace">terang dipeta ke ukuran titik</text>
     </g>
