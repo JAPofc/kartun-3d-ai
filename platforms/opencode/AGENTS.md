@@ -35,6 +35,16 @@ Paket ini dipakai lintas platform:
 | `tools/finish.mjs` | finishing audio ke -14 LUFS + cek frame beku |
 | `tools/audio.mjs` | musik/SFX sintetis (gratis, tanpa lisensi) |
 
+## Katalog gaya
+
+Di repo ini, `styles/catalog.json` berisi **71 gaya** dalam 8 keluarga: 6 gaya `kartun`
+(preset `LOOKS` di engine) dan 5 gaya `kertas-dan-cetak` (`PAPER-<id>`) bisa langsung dirender;
+60 gaya lain berstatus `mesin: baru` — entri katalognya lengkap (palet, garis, tekstur, kamera,
+ringkasan), tetapi renderernya belum ada. 47 di antaranya merupakan adaptasi katalog eksternal berlisensi MIT (pemetaan dan dedup
+lengkapnya di `styles/README.md`; atribusi lisensi di `THIRD-PARTY-NOTICES.md` repo ini). Kalau user minta gaya di luar kartun/kertas yang sudah jadi, pakai entri
+katalognya sebagai acuan tampilan dan jujur bilang renderernya belum ada — jangan pura-pura
+sudah bisa render gaya itu. Detail kolom dan status tiap gaya: `styles/README.md`.
+
 ## Alur kerja
 
 1. **Siapin proyek.** Kalau belum ada `package.json`:

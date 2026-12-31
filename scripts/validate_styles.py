@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
-"""Validasi styles/catalog.json: 24 gaya, id unik, palet hex valid, rentang nilai benar."""
+"""Validasi styles/catalog.json: id unik, palet hex valid, rentang nilai benar.
+
+Jumlah gaya tidak dikunci ke satu angka: yang diwajibkan adalah field `jumlah`
+di katalog cocok dengan isi `gaya`, dan daftar `keluarga` cocok dengan keluarga
+yang benar-benar dipakai entri-entri katalog.
+"""
 import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-KELUARGA = {"kartun", "kertas-dan-cetak", "3d-dan-sinematik", "grafik-dan-data", "ui-dan-tipografi", "piksel-dan-ascii"}
+KELUARGA = {"kartun", "kertas-dan-cetak", "3d-dan-sinematik", "grafik-dan-data", "ui-dan-tipografi", "piksel-dan-ascii", "datar-dan-stiker", "permainan-dan-retro"}
 MESIN = {"kartun-3d", "kertas", "baru"}
 GRADE = {"day", "golden", "custom"}
 WAJIB = ["id", "nama", "keluarga", "mesin", "grade", "garis", "tekstur", "palet", "kamera", "ringkas"]
@@ -14,8 +19,12 @@ def main():
     data = json.loads((ROOT / "styles" / "catalog.json").read_text(encoding="utf-8"))
     errs = []
     gaya = data.get("gaya", [])
-    if len(gaya) != 24: errs.append(f"jumlah gaya {len(gaya)}, harus 24")
+    if not gaya: errs.append("katalog kosong: field 'gaya' tidak boleh kosong")
     if data.get("jumlah") != len(gaya): errs.append("field 'jumlah' tidak cocok")
+    keluarga_katalog = sorted(data.get("keluarga", []))
+    keluarga_terpakai = sorted({g.get("keluarga") for g in gaya if g.get("keluarga")})
+    if keluarga_katalog != keluarga_terpakai:
+        errs.append(f"field 'keluarga' ({keluarga_katalog}) tidak cocok dengan keluarga terpakai ({keluarga_terpakai})")
     ids = [g.get("id") for g in gaya]
     if len(set(ids)) != len(ids): errs.append("id tidak unik")
     for g in gaya:

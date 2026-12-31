@@ -7,8 +7,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/id/).
 
 ### Tambah
 - Preset 6 gaya kartun di engine (`LOOK-<id>` pada `src/index.tsx`, `LOOKS` di `grade.ts`) dengan pratinjau still. K1–K3 tidak berubah (diverifikasi 0,000% selisih terhadap baseline).
-- `styles/catalog.json` — katalog 24 gaya (11 siap render: 6 kartun + 5 kertas; 13 menunggu renderer baru) +
-  `scripts/validate_styles.py`. Gambar contoh dan video belum dibuat.
+- `styles/catalog.json` — katalog gaya + `scripts/validate_styles.py`. Gambar contoh dan video belum dibuat.
+- Katalog gaya diperluas dari 24 menjadi **71 gaya** dengan mengadaptasi 66 style dari
+  katalog gaya eksternal berlisensi MIT sebagai entri katalog kartun:
+  47 entri baru (`mesin: baru`, palet dari `pack.json` sumber, nama/deskripsi ditulis ulang
+  dalam bahasa Indonesia) + 19 style yang di-dedup ke gaya kartun yang sudah ada. Dua keluarga
+  baru dengan nama katalog kartun: `datar-dan-stiker` dan `permainan-dan-retro`, jadi total
+  8 keluarga. Yang siap render tetap 11 (6 kartun + 5 kertas); 60 gaya menunggu renderer baru.
+  Pemetaan lengkapnya di `styles/README.md`. `validate_styles.py` tidak lagi mengunci jumlah
+  ke 24 — sekarang memeriksa kecocokan field `jumlah` dan `keluarga` dengan isi katalog.
 - `LICENSE` — non-komersial dengan atribusi (JAPofc). `docs/QA.md`, `FAILURES.md`.
 - Pencahayaan malam untuk `kartun-neon-malam` (preset `night` di engine, langit malam lewat `scene.background`).
 - `tekstur` dan `garis` dari katalog masuk ke engine (grain dan lebar garis).

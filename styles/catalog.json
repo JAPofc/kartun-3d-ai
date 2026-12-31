@@ -1,11 +1,13 @@
 {
   "versi": 1,
-  "jumlah": 24,
+  "jumlah": 71,
   "keluarga": [
     "3d-dan-sinematik",
+    "datar-dan-stiker",
     "grafik-dan-data",
     "kartun",
     "kertas-dan-cetak",
+    "permainan-dan-retro",
     "piksel-dan-ascii",
     "ui-dan-tipografi"
   ],
@@ -393,6 +395,758 @@
       ],
       "kamera": "statis, huruf berjatuhan",
       "ringkas": "Gambar dari karakter teks, gaya terminal."
+    },
+    {
+      "id": "billboard-2-5d",
+      "nama": "Billboard 2,5D",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.05,
+      "palet": [
+        "#8fd3ea",
+        "#f9dcb8",
+        "#3f9b6b"
+      ],
+      "kamera": "trucking pelan, lapisan geser beda kecepatan",
+      "ringkas": "Sprite 2D datar berdiri di dunia 3D asli; kamera bergerak, lapisan meluncur beda kecepatan."
+    },
+    {
+      "id": "berkas-kasus-suram",
+      "nama": "Berkas kasus suram",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.1,
+      "tekstur": 0.3,
+      "palet": [
+        "#1c1a17",
+        "#c8281e",
+        "#cfc6b0"
+      ],
+      "kamera": "luncuran tunggal di dinding bukti, tanpa potongan",
+      "ringkas": "Cahaya remang satu berkas keras, kabut, grade desaturasi, dan benang merah papan bukti."
+    },
+    {
+      "id": "kota-malam-bercahaya",
+      "nama": "Kota malam bercahaya",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.1,
+      "palet": [
+        "#03050f",
+        "#ffd9a0",
+        "#8ec9ff"
+      ],
+      "kamera": "tripod terkunci seberang teluk",
+      "ringkas": "Menara gelap dengan jendela menyala, halo bloom, dan satu jejak terang naik ke langit."
+    },
+    {
+      "id": "potongan-xray",
+      "nama": "Potongan X-ray",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.2,
+      "tekstur": 0.05,
+      "palet": [
+        "#22262e",
+        "#39b8ff",
+        "#ff9a2e"
+      ],
+      "kamera": "wide, push ke tangki, balik wide",
+      "ringkas": "Bodi dibelah buat lihat tangki dan mesin; bagian dalam bercahaya plus label."
+    },
+    {
+      "id": "angkasa-mengkilap",
+      "nama": "Angkasa mengkilap",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.05,
+      "palet": [
+        "#5a2fd0",
+        "#ff6fae",
+        "#38d6f5"
+      ],
+      "kamera": "lensa 36°, semua melayang pelan, push lambat",
+      "ringkas": "Planet krom dan mutiara, cincin kaca, subjek seperti mainan mengkilap di gradien dalam."
+    },
+    {
+      "id": "objek-utama",
+      "nama": "Objek utama dokumenter",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.1,
+      "tekstur": 0.05,
+      "palet": [
+        "#f3efe7",
+        "#b5382a",
+        "#b98a3e"
+      ],
+      "kamera": "objek berputar 10-15° per beat, push 2%",
+      "ringkas": "Satu objek tenang di latar mulus pucat, callout garis tipis, dan label kapital kecil."
+    },
+    {
+      "id": "putar-ulang-kejadian",
+      "nama": "Putar ulang kejadian",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.1,
+      "palet": [
+        "#0e1a24",
+        "#35e0ff",
+        "#ffa53c"
+      ],
+      "kamera": "kamera analis bebas, lompat ke sudut terbaik",
+      "ringkas": "Rekonstruksi 3D detail rendah: jalur putus-putus, posisi hantu berkala, HUD replay."
+    },
+    {
+      "id": "ruang-liminal",
+      "nama": "Ruang liminal",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.2,
+      "palet": [
+        "#b7a24a",
+        "#7d6233",
+        "#fff8d4"
+      ],
+      "kamera": "jalan maju kecepatan jalan, tinggi mata",
+      "ringkas": "Koridor kosong kelapangan berlebih, titik hilang, karpet warna salah; subjek kecil jauh."
+    },
+    {
+      "id": "proses-host-3d",
+      "nama": "Proses 3D + host",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.05,
+      "palet": [
+        "#05070f",
+        "#3a57c8",
+        "#ff7a4d"
+      ],
+      "kamera": "panggung diam, drift kecil, push lambat",
+      "ringkas": "Bola tembus pandang berisi model mini, panggung backlit, host di pojok, caption menyorot kata."
+    },
+    {
+      "id": "lintas-terrain",
+      "nama": "Lintasan terrain",
+      "keluarga": "3d-dan-sinematik",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.15,
+      "palet": [
+        "#c77a78",
+        "#ffd3a0",
+        "#4f8fc0"
+      ],
+      "kamera": "meluncur kanan, pegunungan jauh-dekat beda laju",
+      "ringkas": "Langit gradien besar, matahari cakram, pegunungan berkabut berlapis, subjek kecil fokus."
+    },
+    {
+      "id": "data-3d",
+      "nama": "Data 3D",
+      "keluarga": "grafik-dan-data",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.0,
+      "palet": [
+        "#e9e4f5",
+        "#ff7a59",
+        "#5b6cff"
+      ],
+      "kamera": "lensa 34°, drift 6° per beat",
+      "ringkas": "Batang atau tumpukan diekstrusi dalam perspektif dengan drift kamera lambat."
+    },
+    {
+      "id": "kuliah-matematika",
+      "nama": "Kuliah matematika",
+      "keluarga": "grafik-dan-data",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.2,
+      "tekstur": 0.0,
+      "palet": [
+        "#101114",
+        "#f2f2ee",
+        "#f5c542"
+      ],
+      "kamera": "papan tetap, push lambat 2%",
+      "ringkas": "Persamaan, kurva, dan garis konstruksi tergambar seperti bukti singkat."
+    },
+    {
+      "id": "probabilitas-fisika",
+      "nama": "Simulasi probabilitas",
+      "keluarga": "grafik-dan-data",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.1,
+      "palet": [
+        "#07070d",
+        "#5a96ff",
+        "#ffc04d"
+      ],
+      "kamera": "tetap, push lambat 2%",
+      "ringkas": "Ribuan jalur simulasi menyebar lalu menumpuk jadi distribusi."
+    },
+    {
+      "id": "ungkap-statistik",
+      "nama": "Ungkap statistik",
+      "keluarga": "grafik-dan-data",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.3,
+      "tekstur": 0.0,
+      "palet": [
+        "#f4d03f",
+        "#1a1a1a",
+        "#e8402a"
+      ],
+      "kamera": "tetap, push lambat 2%",
+      "ringkas": "Satu angka raksasa plus satuan, dikelilingi kerumunan ikon biar skalanya terasa fisik."
+    },
+    {
+      "id": "versus",
+      "nama": "Versus",
+      "keluarga": "grafik-dan-data",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.4,
+      "tekstur": 0.0,
+      "palet": [
+        "#ff5a36",
+        "#d93f1d",
+        "#2451e6"
+      ],
+      "kamera": "tetap, kedua sisi membanting masuk",
+      "ringkas": "Dua sisi dua warna, satu metrik dalam satu waktu."
+    },
+    {
+      "id": "garis-mendidih",
+      "nama": "Garis mendidih",
+      "keluarga": "kertas-dan-cetak",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.8,
+      "tekstur": 0.25,
+      "palet": [
+        "#fbf7ec",
+        "#26242b",
+        "#f0705a"
+      ],
+      "kamera": "halaman terkunci",
+      "ringkas": "Outline gambar tangan wobble tiap frame di atas warna datar yang sedikit meleset dari tinta."
+    },
+    {
+      "id": "peta-relief-kertas",
+      "nama": "Peta relief kertas",
+      "keluarga": "kertas-dan-cetak",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.2,
+      "tekstur": 0.3,
+      "palet": [
+        "#a9cdd3",
+        "#dfe3c3",
+        "#a9bf86"
+      ],
+      "kamera": "vertikal penuh, lalu potongan samping",
+      "ringkas": "Kontur sebagai lembaran kertas bertumpuk dengan bayangan asli, rute titik, label pop-up."
+    },
+    {
+      "id": "kolase-retro",
+      "nama": "Kolase retro",
+      "keluarga": "kertas-dan-cetak",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.4,
+      "tekstur": 0.45,
+      "palet": [
+        "#e9dfc8",
+        "#1d1a17",
+        "#c8321f"
+      ],
+      "kamera": "terkunci, potongan gerak 8 fps",
+      "ringkas": "Koran robek, potongan foto halftone, selotip, lingkaran merah cap, headline salah ukuran."
+    },
+    {
+      "id": "seni-satu-garis",
+      "nama": "Seni satu garis",
+      "keluarga": "kertas-dan-cetak",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.5,
+      "tekstur": 0.0,
+      "palet": [
+        "#0b0b0c",
+        "#f4f1ea",
+        "#ffcf7a"
+      ],
+      "kamera": "terkunci, adegan geser sambung ujung",
+      "ringkas": "Seluruh gambar satu garis rambut yang tidak pernah putus; titik di ujungnya adalah penanya."
+    },
+    {
+      "id": "editorial-kolase",
+      "nama": "Editorial kolase",
+      "keluarga": "kertas-dan-cetak",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.3,
+      "tekstur": 0.2,
+      "palet": [
+        "#2f6bd6",
+        "#f2762e",
+        "#f6c332"
+      ],
+      "kamera": "zoom 3% per beat, jolt, whip antar beat",
+      "ringkas": "Potongan kertas tangan di warna datar berani, dirakit satu-satu: strip headline membanting masuk."
+    },
+    {
+      "id": "bauhaus-ritmik",
+      "nama": "Bauhaus ritmik",
+      "keluarga": "datar-dan-stiker",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.5,
+      "tekstur": 0.0,
+      "palet": [
+        "#d8291f",
+        "#f3b61f",
+        "#1f4fa3"
+      ],
+      "kamera": "tetap, semua snap ke grid beat",
+      "ringkas": "Lingkaran segitiga persegi warna primer di grid ketat; counter beat terisi ngikut musik."
+    },
+    {
+      "id": "kartun-penjelas",
+      "nama": "Kartun penjelas",
+      "keluarga": "datar-dan-stiker",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.9,
+      "tekstur": 0.05,
+      "palet": [
+        "#2fa4ff",
+        "#6fcf5a",
+        "#ff4d42"
+      ],
+      "kamera": "terkunci, squash & stretch yang gerak",
+      "ringkas": "Outline hitam tebal, wajah di subjek, langit memantul, gelembung bicara."
+    },
+    {
+      "id": "vektor-datar",
+      "nama": "Vektor datar",
+      "keluarga": "datar-dan-stiker",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.0,
+      "palet": [
+        "#1c2352",
+        "#3b5bdb",
+        "#8fb6ff"
+      ],
+      "kamera": "tetap, push lambat 2%",
+      "ringkas": "Blok warna solid tanpa outline, cuma bentuk geometris."
+    },
+    {
+      "id": "isometrik-2-5d",
+      "nama": "Isometrik 2,5D",
+      "keluarga": "datar-dan-stiker",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.2,
+      "tekstur": 0.0,
+      "palet": [
+        "#f3f1fa",
+        "#f0524f",
+        "#4f8ef0"
+      ],
+      "kamera": "isometrik tetap, objek naik-loop",
+      "ringkas": "Dunia mini di lempeng melayang, proyeksi 30°, tanpa titik hilang."
+    },
+    {
+      "id": "bentuk-berubah",
+      "nama": "Bentuk berubah",
+      "keluarga": "datar-dan-stiker",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.05,
+      "palet": [
+        "#2a1458",
+        "#12305e",
+        "#5a1638"
+      ],
+      "kamera": "tetap, push lambat, titik langkah di bawah",
+      "ringkas": "Satu bentuk berubah jadi bentuk berikutnya; jejaknya nunjukin keadaan di antaranya."
+    },
+    {
+      "id": "stiker-penjelas",
+      "nama": "Stiker penjelas",
+      "keluarga": "datar-dan-stiker",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.6,
+      "tekstur": 0.1,
+      "palet": [
+        "#2c2a3a",
+        "#ff5a4f",
+        "#ffcb3d"
+      ],
+      "kamera": "geser antar kelompok lalu diam",
+      "ringkas": "Objek potongan border putih tebal berserak di satu kanvas besar plus catatan dan panah."
+    },
+    {
+      "id": "manusia-tongkat",
+      "nama": "Manusia tongkat",
+      "keluarga": "datar-dan-stiker",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.8,
+      "tekstur": 0.15,
+      "palet": [
+        "#63bdf2",
+        "#8fce6b",
+        "#e5483a"
+      ],
+      "kamera": "tinggi mata: dolly bicara, tilt saat lepas landas",
+      "ringkas": "Manusia tongkat tinta di tanah perspektif dan latar lukisan parallax 2,5D."
+    },
+    {
+      "id": "reel-alat-host",
+      "nama": "Reel alat + host",
+      "keluarga": "datar-dan-stiker",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.6,
+      "tekstur": 0.1,
+      "palet": [
+        "#1d2433",
+        "#fff9ec",
+        "#ffd166"
+      ],
+      "kamera": "terkunci, kartu geser tiap potong",
+      "ringkas": "Kumpulan alat kreator: kartu bernomor bayangan keras, progress bar, caption karaoke, robot host."
+    },
+    {
+      "id": "caption-ragam",
+      "nama": "Caption ragam acara",
+      "keluarga": "datar-dan-stiker",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.7,
+      "tekstur": 0.0,
+      "palet": [
+        "#ff7ac0",
+        "#ffd97a",
+        "#9fd2ff"
+      ],
+      "kamera": "terkunci, kata wiggle 2°",
+      "ringkas": "Teks bulet raksasa outline berlapis, stiker, ledakan kata, dan kata efek suara."
+    },
+    {
+      "id": "crt-matrix-hijau",
+      "nama": "CRT matrix hijau",
+      "keluarga": "permainan-dan-retro",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.4,
+      "palet": [
+        "#010703",
+        "#109a36",
+        "#2fe362"
+      ],
+      "kamera": "terkunci, monitor jadi dunianya",
+      "ringkas": "Hujan digital di belakang, subjek dari karakter terang, glow fosfor, scanline."
+    },
+    {
+      "id": "shorts-game-voxel",
+      "nama": "Shorts game voxel",
+      "keluarga": "permainan-dan-retro",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.3,
+      "tekstur": 0.3,
+      "palet": [
+        "#5f9df0",
+        "#6fb03f",
+        "#8c6239"
+      ],
+      "kamera": "orang pertama + bob, orang ketiga buat terbang",
+      "ringkas": "Dunia voxel kubus noise warna per blok, teks HUD tebal ber-outline."
+    },
+    {
+      "id": "balok-mainan",
+      "nama": "Balok mainan",
+      "keluarga": "permainan-dan-retro",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.05,
+      "palet": [
+        "#cf1f22",
+        "#1463b8",
+        "#f6c518"
+      ],
+      "kamera": "lensa 35° tinggi mainan, push kecil",
+      "ringkas": "Semua dari bata dan pelat berkancing, plastik glossy, di atas baseplate."
+    },
+    {
+      "id": "kota-low-poly",
+      "nama": "Kota low-poly",
+      "keluarga": "permainan-dan-retro",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.1,
+      "palet": [
+        "#f39c86",
+        "#9b5d7f",
+        "#5b4477"
+      ],
+      "kamera": "sejajar mata di jalan, lalu di atas awan",
+      "ringkas": "Menara bersegi warna datar terbatas, kabut tebal, senja, subjek di atas skyline."
+    },
+    {
+      "id": "diorama-piksel",
+      "nama": "Diorama piksel",
+      "keluarga": "permainan-dan-retro",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.1,
+      "palet": [
+        "#a5d65a",
+        "#4a9be8",
+        "#ef8354"
+      ],
+      "kamera": "isometrik tetap, pulau goyang 1 piksel",
+      "ringkas": "Pulau isometrik melayang dari blok, digambar kecil lalu snap ke palet."
+    },
+    {
+      "id": "ps2-y2k",
+      "nama": "PS2 / Y2K chrome",
+      "keluarga": "permainan-dan-retro",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.1,
+      "tekstur": 0.15,
+      "palet": [
+        "#b8ff1f",
+        "#ff3fa4",
+        "#2a6bff"
+      ],
+      "kamera": "terkunci, lantai grid menggulir",
+      "ringkas": "Krom cair, hijau asam, sparkle perak, jendela OS palsu, judul bitmap."
+    },
+    {
+      "id": "avatar-blok",
+      "nama": "Avatar blok",
+      "keluarga": "permainan-dan-retro",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.2,
+      "tekstur": 0.05,
+      "palet": [
+        "#5d6bff",
+        "#ff6fb0",
+        "#27d8ff"
+      ],
+      "kamera": "sudut tetap per beat, push 1 unit",
+      "ringkas": "Avatar blok bulat lembut wajah titik, plastik halus, trim neon, satu cahaya kuat + bloom."
+    },
+    {
+      "id": "synthwave-vhs",
+      "nama": "Synthwave + VHS",
+      "keluarga": "permainan-dan-retro",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.35,
+      "palet": [
+        "#0d0430",
+        "#ff2fa8",
+        "#2ff3ff"
+      ],
+      "kamera": "grid menggulir ke penonton, kamera diam",
+      "ringkas": "Matahari bergaris, lantai grid neon, siluet, scanline, fringe warna, noise tape."
+    },
+    {
+      "id": "visual-audio",
+      "nama": "Visual audio",
+      "keluarga": "ui-dan-tipografi",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.05,
+      "palet": [
+        "#07071a",
+        "#ff5fa2",
+        "#ffd23f"
+      ],
+      "kamera": "terkunci, ring ikut bass",
+      "ringkas": "Batang spektrum radial di sekeliling cakram tengah, waveform cermin, counter beat."
+    },
+    {
+      "id": "potongan-glitch",
+      "nama": "Potongan glitch",
+      "keluarga": "ui-dan-tipografi",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.3,
+      "palet": [
+        "#0b0b0c",
+        "#e4ff1a",
+        "#ff2a2a"
+      ],
+      "kamera": "push 2% dalam beat, perubahan besar lewat cut",
+      "ringkas": "Split channel RGB, geser irisan horizontal, korupsi blok di potongan keras."
+    },
+    {
+      "id": "partikel-bercahaya",
+      "nama": "Partikel bercahaya",
+      "keluarga": "ui-dan-tipografi",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.1,
+      "palet": [
+        "#04050f",
+        "#e8f6ff",
+        "#ff9a3d"
+      ],
+      "kamera": "bingkai tetap, subjek berputar",
+      "ringkas": "Ribuan titik aditif membentuk subjek, ekor spiral, plus bloom."
+    },
+    {
+      "id": "kutipan-kinetik",
+      "nama": "Kutipan kinetik",
+      "keluarga": "ui-dan-tipografi",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.0,
+      "palet": [
+        "#12304a",
+        "#b8321f",
+        "#f6ecd6"
+      ],
+      "kamera": "tetap, push lambat 2%",
+      "ringkas": "Kutipan pendek jadi raksasa, satu kata berwarna, lower third nama dan peran."
+    },
+    {
+      "id": "gerak-cair",
+      "nama": "Gerak cair",
+      "keluarga": "ui-dan-tipografi",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.05,
+      "palet": [
+        "#090514",
+        "#ff5aa0",
+        "#26bfff"
+      ],
+      "kamera": "hampir ortografis tetap, cairan yang gerak",
+      "ringkas": "Blob iridescent dan pita dengan refleksi glossy dan gradien lambat."
+    },
+    {
+      "id": "ungkap-logo",
+      "nama": "Ungkap logo",
+      "keluarga": "ui-dan-tipografi",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.1,
+      "tekstur": 0.0,
+      "palet": [
+        "#06060d",
+        "#5b6bff",
+        "#2fb4ff"
+      ],
+      "kamera": "terkunci, mark ease-in 6%",
+      "ringkas": "Mark dan wordmark keluar dari gelap dengan sapuan cahaya, ring burst, underline tipis."
+    },
+    {
+      "id": "peluncuran-ui",
+      "nama": "Peluncuran UI",
+      "keluarga": "ui-dan-tipografi",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.1,
+      "tekstur": 0.0,
+      "palet": [
+        "#ffffff",
+        "#4a5cff",
+        "#ff5c8a"
+      ],
+      "kamera": "terkunci, kartu tilt ngikut kursor",
+      "ringkas": "Kartu dashboard melayang dengan chart naik, chip KPI, tombol primer, gradien lembut."
+    },
+    {
+      "id": "split-kode-live",
+      "nama": "Split kode live",
+      "keluarga": "piksel-dan-ascii",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.2,
+      "tekstur": 0.05,
+      "palet": [
+        "#0f1120",
+        "#82aaff",
+        "#c3e88d"
+      ],
+      "kamera": "split terkunci 55% hasil 45% kode",
+      "ringkas": "Hasil render di atas, kode yang bikin ngetik di bawah, maskot kecil di pojok."
+    },
+    {
+      "id": "seni-dot-matrix",
+      "nama": "Seni dot-matrix",
+      "keluarga": "piksel-dan-ascii",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.2,
+      "palet": [
+        "#0c1f5c",
+        "#2f6fd0",
+        "#f2c14e"
+      ],
+      "kamera": "dinding terkunci",
+      "ringkas": "Lukisan dalam grid titik LED bulat di atas hitam, terang dipetakan ke ukuran titik."
+    },
+    {
+      "id": "sains-piksel-3d",
+      "nama": "Sains piksel 3D",
+      "keluarga": "piksel-dan-ascii",
+      "mesin": "baru",
+      "grade": "custom",
+      "garis": 0.0,
+      "tekstur": 0.1,
+      "palet": [
+        "#1a1c3a",
+        "#f2f5e6",
+        "#d0453c"
+      ],
+      "kamera": "turntable 45°/detik, push buat tangki",
+      "ringkas": "Render 3D kecil snap ke palet 16 warna, satu gauge piksel per langkah, subtitle diketik."
     }
   ]
 }

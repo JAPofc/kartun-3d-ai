@@ -42,6 +42,7 @@ energik. Pasang skill ini di AI favoritmu, lalu cukup mengetik.
 | 🎥 **3 contoh siap render** | K1 *Perang Emu* (33 d) · K2 *Bug Komputer* (35 d) · K3 *Napoleon vs Kelinci* (30 d) |
 | 🧠 **Aturan gaya lengkap** | hook, eskalasi 3 beat, kalimat "untungnya/sayangnya", twist, tabel shot, kamera, depth-of-field |
 | 🎨 **Engine Remotion + three.js** | karakter kartun Canvas2D, dunia 3D, post-processing, musik & SFX sintetis tanpa lisensi |
+| 🗂️ **Katalog 71 gaya** | 8 keluarga; 11 siap render sekarang (6 kartun + 5 kertas), 60 menunggu renderer baru — [detailnya](styles/README.md) |
 | 🔊 **Audio otomatis** | narasi (TTS/rekaman), musik, SFX, finishing ke **-14 LUFS** (standar YouTube/TikTok) |
 | 🔌 **16 platform** | satu isi skill, adaptor per platform — tinggal pasang |
 | 📱 **Format vertikal** | 1080×1920, 30 fps, 30-35 detik, teks di area aman |
@@ -175,6 +176,7 @@ kartun-3d-ai/
 ├── scripts/
 │   ├── sync.py         ← bangun ulang file platform dari SKILL.md
 │   └── selftest.sh     ← tes instalasi semua platform
+├── styles/             ← katalog 71 gaya (catalog.json) + pemetaan style sumber
 ├── .github/
 │   ├── workflows/ci.yml      ← CI: drift + selftest + tsc + smoke render
 │   ├── workflows/release.yml ← zip otomatis tiap tag v*
