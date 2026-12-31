@@ -16,6 +16,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/id/).
   8 keluarga. Yang siap render tetap 11 (6 kartun + 5 kertas); 60 gaya menunggu renderer baru.
   Pemetaan lengkapnya di `styles/README.md`. `validate_styles.py` tidak lagi mengunci jumlah
   ke 24 — sekarang memeriksa kecocokan field `jumlah` dan `keluarga` dengan isi katalog.
+- Renderer untuk 60 gaya yang sebelumnya `mesin: baru`: 5 gaya kertas baru masuk renderer
+  `PaperScene` (`PAPER-<id>`, total 10 gaya kertas), 55 gaya sisanya dapat renderer demo
+  galeri `STYLE-<id>` di `template/src/styles/` (adegan SVG 5 detik per gaya; palet, garis,
+  dan tekstur mengikuti katalog). Di katalog, 5 gaya menjadi `mesin: kertas` dan 55 gaya
+  menjadi `mesin: galeri` — semua 71 gaya kini bisa dirender (galeri = preview demo,
+  bukan cerita penuh per gaya).
 - `LICENSE` — non-komersial dengan atribusi (JAPofc). `docs/QA.md`, `FAILURES.md`.
 - Pencahayaan malam untuk `kartun-neon-malam` (preset `night` di engine, langit malam lewat `scene.background`).
 - `tekstur` dan `garis` dari katalog masuk ke engine (grain dan lebar garis).

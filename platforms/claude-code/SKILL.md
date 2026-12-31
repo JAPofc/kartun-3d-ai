@@ -35,13 +35,18 @@ Paket ini dipakai lintas platform:
 
 ## Katalog gaya
 
-Di repo ini, `styles/catalog.json` berisi **71 gaya** dalam 8 keluarga: 6 gaya `kartun`
-(preset `LOOKS` di engine) dan 5 gaya `kertas-dan-cetak` (`PAPER-<id>`) bisa langsung dirender;
-60 gaya lain berstatus `mesin: baru` — entri katalognya lengkap (palet, garis, tekstur, kamera,
-ringkasan), tetapi renderernya belum ada. 47 di antaranya merupakan adaptasi katalog eksternal berlisensi MIT (pemetaan dan dedup
-lengkapnya di `styles/README.md`; atribusi lisensi di `THIRD-PARTY-NOTICES.md` repo ini). Kalau user minta gaya di luar kartun/kertas yang sudah jadi, pakai entri
-katalognya sebagai acuan tampilan dan jujur bilang renderernya belum ada — jangan pura-pura
-sudah bisa render gaya itu. Detail kolom dan status tiap gaya: `styles/README.md`.
+Di repo ini, `styles/catalog.json` berisi **71 gaya** dalam 8 keluarga, dan semuanya bisa
+dirender sekarang dalam tiga wujud: 6 gaya `kartun` (`mesin: kartun-3d`) adalah preset
+`LOOKS` yang dipakai langsung di cerita K1; 10 gaya `kertas-dan-cetak` (`mesin: kertas`)
+punya renderer `PAPER-<id>` di `template/src/paper/PaperScene.tsx`; 55 gaya lain
+(`mesin: galeri`) punya renderer demo `STYLE-<id>` di `template/src/styles/` — adegan
+SVG 5 detik per gaya dengan palet, garis, dan tekstur mengikuti katalog. 47 gaya
+galeri/kertas baru merupakan adaptasi katalog eksternal berlisensi MIT (pemetaan dan
+dedup lengkapnya di `styles/README.md`). Ingat: renderer galeri itu *preview demo*
+tampilan gayanya, bukan renderer cerita penuh per gaya — kalau user minta video cerita
+penuh dalam gaya galeri, pakai entri katalognya sebagai resep tampilan lalu bangun
+adegan ceritanya di gaya itu, jangan klaim `STYLE-<id>` adalah video cerita utuh.
+Detail kolom dan status tiap gaya: `styles/README.md`.
 
 ## Alur kerja
 

@@ -61,7 +61,7 @@ atau adegan yang tidak berubah.
 **Boleh jual / pakai komersial?**
 Materi orisinal di repo ini bebas dipakai. `template/` berasal dari paket
 `kartun-3d` open-source yang **tanpa lisensi** — cek dulu ke pencipta aslinya
-sebelum dijual. Detail: [`THIRD-PARTY-NOTICES.md`](../THIRD-PARTY-NOTICES.md).
+sebelum dijual.
 
 **Musik & SFX aman?**
 Ya — disintesis dari nol oleh `tools/audio.mjs`, tanpa sampel berlisensi.

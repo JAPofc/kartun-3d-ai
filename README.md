@@ -42,7 +42,7 @@ energik. Pasang skill ini di AI favoritmu, lalu cukup mengetik.
 | 🎥 **3 contoh siap render** | K1 *Perang Emu* (33 d) · K2 *Bug Komputer* (35 d) · K3 *Napoleon vs Kelinci* (30 d) |
 | 🧠 **Aturan gaya lengkap** | hook, eskalasi 3 beat, kalimat "untungnya/sayangnya", twist, tabel shot, kamera, depth-of-field |
 | 🎨 **Engine Remotion + three.js** | karakter kartun Canvas2D, dunia 3D, post-processing, musik & SFX sintetis tanpa lisensi |
-| 🗂️ **Katalog 71 gaya** | 8 keluarga; 11 siap render sekarang (6 kartun + 5 kertas), 60 menunggu renderer baru — [detailnya](styles/README.md) |
+| 🗂️ **Katalog 71 gaya** | 8 keluarga; 71 gaya bisa dirender (6 preset kartun di K1, 10 adegan kertas, 55 demo galeri `STYLE-<id>`) — [detailnya](styles/README.md) |
 | 🔊 **Audio otomatis** | narasi (TTS/rekaman), musik, SFX, finishing ke **-14 LUFS** (standar YouTube/TikTok) |
 | 🔌 **16 platform** | satu isi skill, adaptor per platform — tinggal pasang |
 | 📱 **Format vertikal** | 1080×1920, 30 fps, 30-35 detik, teks di area aman |
@@ -167,7 +167,6 @@ kartun-3d-ai/
 ├── CHANGELOG.md        ← riwayat versi
 ├── CONTRIBUTING.md     ← cara menambah platform / berkontribusi
 ├── SECURITY.md         ← cara lapor kerentanan
-├── THIRD-PARTY-NOTICES.md  ← lisensi dependensi template
 ├── docs/
 │   ├── PLATFORM-MATRIX.md     ← matriks detail tiap platform
 │   ├── PROMPTS-PER-PLATFORM.md← prompt khusus tiap platform
@@ -247,7 +246,7 @@ daftarkan di `scripts/sync.py` dan `install.sh`, lalu jalankan `sync.py`.
 
 Dokumen pendukung: [`CHANGELOG.md`](CHANGELOG.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) ·
 [`docs/PLATFORM-MATRIX.md`](docs/PLATFORM-MATRIX.md) · [`docs/QA.md`](docs/QA.md) · [`FAILURES.md`](FAILURES.md) · [`styles/`](styles/README.md) ·
-[`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) · [`LICENSE`](LICENSE).
+[`LICENSE`](LICENSE).
 
 Pintasan perintah: `make sync`, `make test`, `make install PLATFORM=claude`, `make zip`,
 atau `npm run install:gemini`. Cek `./install.sh --list` dan `./install.sh --dry-run <platform>`.
